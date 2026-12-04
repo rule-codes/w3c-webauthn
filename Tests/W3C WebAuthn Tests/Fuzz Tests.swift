@@ -22,10 +22,13 @@ struct Fuzzing: RandomNumberGenerator {
             switch Int.random(in: 0..<4, using: &self) {
             case 0 where !bytes.isEmpty:
                 bytes[Int.random(in: bytes.indices, using: &self)] = UInt8.random(in: .min ... .max, using: &self)
+
             case 1 where !bytes.isEmpty:
                 bytes.removeLast(Int.random(in: 1...bytes.count, using: &self))
+
             case 2:
                 bytes.insert(UInt8.random(in: .min ... .max, using: &self), at: Int.random(in: 0...bytes.count, using: &self))
+
             default:
                 bytes += [0xff, 0xff, 0xff, 0xff]
             }

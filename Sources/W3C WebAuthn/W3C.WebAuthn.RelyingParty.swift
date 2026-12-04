@@ -45,18 +45,11 @@ extension W3C.WebAuthn {
             self.allowsCrossOrigin = allowsCrossOrigin
             self.topOrigins = topOrigins
         }
-
-        /// `rpIdHash`: the SHA-256 of the UTF-8 RP ID.
-        public var idHash: [UInt8] { W3C.WebAuthn.sha256(Array(id.utf8)) }
     }
 }
 
 extension W3C.WebAuthn.RelyingParty {
 
-    /// `UserVerificationRequirement` (section 5.8.6).
-    public enum UserVerification: String, Sendable, Hashable {
-        case required
-        case preferred
-        case discouraged
-    }
+    /// `rpIdHash`: the SHA-256 of the UTF-8 RP ID.
+    public var idHash: [UInt8] { W3C.WebAuthn.sha256(Array(id.utf8)) }
 }

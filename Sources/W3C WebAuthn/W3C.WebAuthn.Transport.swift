@@ -1,3 +1,4 @@
+internal import RFC_8259
 public import W3C
 
 extension W3C.WebAuthn {
@@ -22,4 +23,10 @@ extension W3C.WebAuthn.Transport {
     public static let smartCard = Self(rawValue: "smart-card")
     public static let hybrid = Self(rawValue: "hybrid")
     public static let `internal` = Self(rawValue: "internal")
+}
+
+extension W3C.WebAuthn.Transport {
+
+    /// The transport as a JSON string, its name in `AuthenticatorTransport`.
+    var json: IETF.RFC.`8259`.Value { .string(rawValue) }
 }

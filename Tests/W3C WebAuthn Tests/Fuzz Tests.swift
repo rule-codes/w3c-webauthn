@@ -47,9 +47,9 @@ struct `Fuzz Tests` {
         var refused = 0
         for _ in 0..<Self.rounds {
             let bytes = random.bytes(upTo: 300)
-            if (try? W3C.WebAuthn.AuthenticatorData(bytes)) == nil { refused += 1 }
-            _ = try? W3C.WebAuthn.AttestationObject(bytes)
-            _ = try? W3C.WebAuthn.ClientData(json: bytes)
+            do { _ = try W3C.WebAuthn.AuthenticatorData(bytes) } catch { refused += 1 }
+            do { _ = try W3C.WebAuthn.AttestationObject(bytes) } catch {}
+            do { _ = try W3C.WebAuthn.ClientData(json: bytes) } catch {}
         }
         #expect(refused > Self.rounds * 9 / 10)
     }
@@ -59,9 +59,9 @@ struct `Fuzz Tests` {
         var random = Fuzzing(state: 0xfacade)
         let sources = [hex(vector.attestationObject), hex(vector.authenticatorData), hex(vector.registrationClientDataJSON)]
         for _ in 0..<Self.rounds / 4 {
-            _ = try? W3C.WebAuthn.AttestationObject(random.mutate(sources[0]))
-            _ = try? W3C.WebAuthn.AuthenticatorData(random.mutate(sources[1]))
-            _ = try? W3C.WebAuthn.ClientData(json: random.mutate(sources[2]))
+            do { _ = try W3C.WebAuthn.AttestationObject(random.mutate(sources[0])) } catch {}
+            do { _ = try W3C.WebAuthn.AuthenticatorData(random.mutate(sources[1])) } catch {}
+            do { _ = try W3C.WebAuthn.ClientData(json: random.mutate(sources[2])) } catch {}
         }
     }
 }

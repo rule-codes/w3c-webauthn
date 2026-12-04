@@ -21,7 +21,7 @@ extension W3C.WebAuthn {
         /// The challenge: at least 16 random bytes, used once.
         public let challenge: [UInt8]
 
-        /// How long the browser waits, in milliseconds.
+        /// How long the browser waits, in whole milliseconds.
         public let timeout: Int
 
         /// Credentials the user already has, so the same authenticator is not registered twice.
@@ -33,7 +33,7 @@ extension W3C.WebAuthn {
             userName: String,
             userDisplayName: String,
             challenge: [UInt8],
-            timeout: Int = 300_000,
+            timeout: Duration = .seconds(300),
             excludeCredentials: [CredentialDescriptor] = []
         ) {
             precondition((1...64).contains(userID.count), "a user handle is 1 to 64 bytes")
@@ -43,7 +43,7 @@ extension W3C.WebAuthn {
             self.userName = userName
             self.userDisplayName = userDisplayName
             self.challenge = challenge
-            self.timeout = timeout
+            self.timeout = W3C.WebAuthn.milliseconds(timeout)
             self.excludeCredentials = excludeCredentials
         }
     }
@@ -56,6 +56,8 @@ extension W3C.WebAuthn.CreationOptions {
     public var json: [UInt8] {
         typealias Members = [(key: String, value: IETF.RFC.`8259`.Value)]
         let parameters: [IETF.RFC.`8259`.Value] = relyingParty.algorithms.map { algorithm in
+            // swift-linter:disable:next raw value access
+            // REASON: a COSE algorithm's `alg` is its registry integer; ietf-rfc-9053 gives the identifier no typed number.
             let alg = IETF.RFC.`8259`.Value.number(IETF.RFC.`8259`.Number(Int(algorithm.rawValue)))
             let members: Members = [("type", .string("public-key")), ("alg", alg)]
             return .object(IETF.RFC.`8259`.Object(members))
@@ -82,5 +84,49 @@ extension W3C.WebAuthn.CreationOptions {
             ("attestation", .string("none")),
         ]
         return IETF.RFC.`8259`.Encode.encode(.object(IETF.RFC.`8259`.Object(options)))
+    }
+}
+
+extension W3C.WebAuthn.CreationOptions {
+
+    // swift-format-ignore
+    @available(*, deprecated, message: "rewrite: CreationOptions.init(relyingParty: $0, userID: $1, userName: $2, userDisplayName: $3, challenge: $4, timeout: .milliseconds($5), excludeCredentials: $6)")
+    public init(
+        relyingParty: W3C.WebAuthn.RelyingParty,
+        userID: [UInt8],
+        userName: String,
+        userDisplayName: String,
+        challenge: [UInt8],
+        timeout: Int,
+        excludeCredentials: [W3C.WebAuthn.CredentialDescriptor]
+    ) {
+        self.init(
+            relyingParty: relyingParty,
+            userID: userID,
+            userName: userName,
+            userDisplayName: userDisplayName,
+            challenge: challenge,
+            timeout: .milliseconds(timeout),
+            excludeCredentials: excludeCredentials
+        )
+    }
+
+    @available(*, deprecated, message: "rewrite: CreationOptions.init(relyingParty: $0, userID: $1, userName: $2, userDisplayName: $3, challenge: $4, timeout: .milliseconds($5))")
+    public init(
+        relyingParty: W3C.WebAuthn.RelyingParty,
+        userID: [UInt8],
+        userName: String,
+        userDisplayName: String,
+        challenge: [UInt8],
+        timeout: Int
+    ) {
+        self.init(
+            relyingParty: relyingParty,
+            userID: userID,
+            userName: userName,
+            userDisplayName: userDisplayName,
+            challenge: challenge,
+            timeout: .milliseconds(timeout)
+        )
     }
 }

@@ -30,35 +30,38 @@ extension W3C.WebAuthn {
             self.bytes = bytes
         }
 
-        /// The AAGUID of an authenticator that does not name its model.
-        public static let zero = AAGUID(uncheckedBytes: [UInt8](repeating: 0, count: 16))
-
-        /// Whether the authenticator left its model unnamed.
-        public var isZero: Bool { bytes.allSatisfy { $0 == 0 } }
-
-        /// The 32 lowercase hex digits, without dashes.
-        public var hex: String {
-            let digits = Array("0123456789abcdef".utf8)
-            var text: [UInt8] = []
-            text.reserveCapacity(32)
-            for byte in bytes {
-                text.append(digits[Int(byte >> 4)])
-                text.append(digits[Int(byte & 0x0f)])
-            }
-            return String(decoding: text, as: UTF8.self)
-        }
-
         init(uncheckedBytes bytes: [UInt8]) {
             self.bytes = bytes
         }
+    }
+}
 
-        static func value(_ digit: UInt8) -> UInt8? {
-            switch digit {
-            case UInt8(ascii: "0")...UInt8(ascii: "9"): digit - UInt8(ascii: "0")
-            case UInt8(ascii: "a")...UInt8(ascii: "f"): digit - UInt8(ascii: "a") + 10
-            case UInt8(ascii: "A")...UInt8(ascii: "F"): digit - UInt8(ascii: "A") + 10
-            default: nil
-            }
+extension W3C.WebAuthn.AAGUID {
+
+    /// The AAGUID of an authenticator that does not name its model.
+    public static let zero = Self(uncheckedBytes: [UInt8](repeating: 0, count: 16))
+
+    /// Whether the authenticator left its model unnamed.
+    public var isZero: Bool { bytes.allSatisfy { $0 == 0 } }
+
+    /// The 32 lowercase hex digits, without dashes.
+    public var hex: String {
+        let digits = Array("0123456789abcdef".utf8)
+        var text: [UInt8] = []
+        text.reserveCapacity(32)
+        for byte in bytes {
+            text.append(digits[Int(byte >> 4)])
+            text.append(digits[Int(byte & 0x0f)])
+        }
+        return String(decoding: text, as: UTF8.self)
+    }
+
+    static func value(_ digit: UInt8) -> UInt8? {
+        switch digit {
+        case UInt8(ascii: "0")...UInt8(ascii: "9"): digit - UInt8(ascii: "0")
+        case UInt8(ascii: "a")...UInt8(ascii: "f"): digit - UInt8(ascii: "a") + 10
+        case UInt8(ascii: "A")...UInt8(ascii: "F"): digit - UInt8(ascii: "A") + 10
+        default: nil
         }
     }
 }

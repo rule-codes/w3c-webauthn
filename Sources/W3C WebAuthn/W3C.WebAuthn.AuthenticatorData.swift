@@ -12,7 +12,7 @@ extension W3C.WebAuthn {
         /// `rpIdHash`: the SHA-256 of the RP ID the authenticator scoped the credential to.
         public let relyingPartyIDHash: [UInt8]
 
-        public let flags: Flags
+        public let flags: Options
 
         /// `signCount`: zero when the authenticator keeps no counter.
         public let signCount: UInt32
@@ -25,7 +25,7 @@ extension W3C.WebAuthn {
 
         public init(_ bytes: [UInt8]) throws(W3C.WebAuthn.Error) {
             guard bytes.count >= 37 else { throw .authenticatorData }
-            let flags = Flags(rawValue: bytes[32])
+            let flags = Options(rawValue: bytes[32])
             var count: UInt32 = 0
             for byte in bytes[33..<37] {
                 count = count << 8 | UInt32(byte)
@@ -60,7 +60,13 @@ extension W3C.WebAuthn {
             var extensions: IETF.RFC.`8949`.Value? = nil
             if flags.contains(.extensionData) {
                 var decoder = IETF.RFC.`8949`.Decoder(bytes, position: position)
-                guard let value = try? decoder.decode(), case .map = value else { throw .authenticatorData }
+                let value: IETF.RFC.`8949`.Value
+                do {
+                    value = try decoder.decode()
+                } catch {
+                    throw .authenticatorData
+                }
+                guard case .map = value else { throw .authenticatorData }
                 extensions = value
                 position = decoder.position
             }

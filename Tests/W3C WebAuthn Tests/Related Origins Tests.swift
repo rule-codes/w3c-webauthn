@@ -1,8 +1,13 @@
 import Testing
 import W3C_WebAuthn
 
-@Suite
-struct `Related Origins Tests` {
+extension W3C.WebAuthn.RelatedOrigins {
+    @Suite struct Test {
+        @Suite struct Unit {}
+    }
+}
+
+extension W3C.WebAuthn.RelatedOrigins.Test.Unit {
 
     @Test
     func `the document lists a relying party's origins in order`() {
@@ -17,9 +22,9 @@ struct `Related Origins Tests` {
         let both = W3C.WebAuthn.RelyingParty(id: "example.org", name: "Example", origins: ["https://example.org", "https://sign-in.example.net"], userVerification: .preferred)
         let other = W3C.WebAuthn.RelyingParty(id: "example.org", name: "Example", origins: ["https://sign-in.example.net"], userVerification: .preferred)
         let vector = Example.noAttestation
-        _ = try `W3C WebAuthn Tests`.register(vector, relyingParty: both)
+        _ = try W3C.WebAuthn.Test.register(vector, relyingParty: both)
         #expect(throws: W3C.WebAuthn.Error.origin("https://example.org")) {
-            _ = try `W3C WebAuthn Tests`.register(vector, relyingParty: other)
+            _ = try W3C.WebAuthn.Test.register(vector, relyingParty: other)
         }
     }
 }

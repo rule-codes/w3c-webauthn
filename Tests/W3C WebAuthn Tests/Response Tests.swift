@@ -6,8 +6,8 @@ import W3C_WebAuthn
 struct `Response Tests` {
 
     static func base64URL(_ bytes: [UInt8]) -> String {
-        let alphabet: [Unicode.Scalar] = Array("ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_".unicodeScalars)
-        var text = ""
+        let alphabet: [UInt8] = Array("ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_".utf8)
+        var text: [UInt8] = []
         var index = 0
         while index < bytes.count {
             let chunk: [UInt8] = Array(bytes[index..<min(index + 3, bytes.count)])
@@ -15,12 +15,12 @@ struct `Response Tests` {
             for (offset, byte) in chunk.enumerated() {
                 value |= Int(byte) << (16 - 8 * offset)
             }
-            for position in 0...chunk.count {
-                text.unicodeScalars.append(alphabet[(value >> (18 - 6 * position)) & 0x3f])
+            (0...chunk.count).forEach { position in
+                text.append(alphabet[(value >> (18 - 6 * position)) & 0x3f])
             }
             index += 3
         }
-        return text
+        return String(decoding: text, as: UTF8.self)
     }
 
     @Test

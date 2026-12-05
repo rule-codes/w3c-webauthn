@@ -34,9 +34,11 @@ extension W3C.WebAuthn {
             let userHandle: [UInt8]?
             switch response["userHandle"] {
             case nil, .null?: userHandle = nil
+
             case .string(let text)?:
                 guard let decoded = W3C.WebAuthn.Base64URL.decode(text) else { throw .response }
                 userHandle = decoded
+
             default: throw .response
             }
             self.id = id

@@ -59,10 +59,13 @@ extension W3C.WebAuthn {
             self.crossOrigin = crossOrigin
             self.topOrigin = topOrigin
         }
-
-        /// The SHA-256 of `json`.
-        public var hash: [UInt8] { W3C.WebAuthn.sha256(json) }
     }
+}
+
+extension W3C.WebAuthn.ClientData {
+
+    /// The SHA-256 of `json`.
+    public var hash: [UInt8] { W3C.WebAuthn.sha256(json) }
 }
 
 extension W3C.WebAuthn.ClientData {

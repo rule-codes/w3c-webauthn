@@ -36,6 +36,7 @@ extension W3C.WebAuthn.PublicKey {
             } catch {
                 throw .publicKey
             }
+
         default:
             throw .algorithm
         }

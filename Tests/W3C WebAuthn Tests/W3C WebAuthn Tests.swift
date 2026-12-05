@@ -1,9 +1,13 @@
 import Testing
 import W3C_WebAuthn
 
-@Suite
-struct `W3C WebAuthn Tests` {
+extension W3C.WebAuthn {
+    @Suite struct Test {
+        @Suite struct Unit {}
+    }
+}
 
+extension W3C.WebAuthn.Test {
     /// The relying party of section 16, accepting every example's context.
     static let examples = W3C.WebAuthn.RelyingParty(
         id: "example.org",
@@ -41,10 +45,12 @@ struct `W3C WebAuthn Tests` {
             credential: credential
         )
     }
+}
 
+extension W3C.WebAuthn.Test.Unit {
     @Test(arguments: Example.all)
     func `section 16 registrations verify`(_ vector: Example.Vector) throws {
-        let credential = try Self.register(vector)
+        let credential = try W3C.WebAuthn.Test.register(vector)
         #expect(credential.id == hex(vector.credentialID))
         #expect(credential.signCount == 0)
         let publicKey = try W3C.WebAuthn.PublicKey(cose: credential.publicKey)
@@ -53,8 +59,8 @@ struct `W3C WebAuthn Tests` {
 
     @Test(arguments: Example.all)
     func `section 16 assertions verify with the registered credential`(_ vector: Example.Vector) throws {
-        let credential = try Self.register(vector)
-        let updated = try Self.authenticate(vector, credential: credential)
+        let credential = try W3C.WebAuthn.Test.register(vector)
+        let updated = try W3C.WebAuthn.Test.authenticate(vector, credential: credential)
         #expect(updated.id == credential.id)
         #expect(updated.signCount == 0)
     }
@@ -65,7 +71,7 @@ struct `W3C WebAuthn Tests` {
         #expect(object.format == "none")
         #expect(object.authenticatorData.flags == [.userPresent, .backupEligible, .backedUp, .attestedCredentialData])
         #expect(object.authenticatorData.attestedCredentialData?.aaguid == W3C.WebAuthn.AAGUID(hex: "8446ccb9-ab1d-b374-750b-2367ff6f3a1f"))
-        let credential = try Self.register(Example.noAttestation)
+        let credential = try W3C.WebAuthn.Test.register(Example.noAttestation)
         #expect(credential.backupEligible)
         #expect(credential.backedUp)
         #expect(!credential.userVerified)
@@ -74,22 +80,22 @@ struct `W3C WebAuthn Tests` {
 
     @Test
     func `self attestation is verified`() throws {
-        let credential = try Self.register(Example.selfAttestation)
+        let credential = try W3C.WebAuthn.Test.register(Example.selfAttestation)
         #expect(credential.attestationFormat == "packed")
         #expect(credential.userVerified)
     }
 
     @Test
     func `a credential ID of 1023 bytes is accepted`() throws {
-        let credential = try Self.register(Example.longCredentialID)
+        let credential = try W3C.WebAuthn.Test.register(Example.longCredentialID)
         #expect(credential.id.count == 1023)
     }
 
     @Test
     func `user verification is enforced when required`() {
         let strict = W3C.WebAuthn.RelyingParty(id: "example.org", name: "Example", origins: ["https://example.org"])
-        #expect(throws: W3C.WebAuthn.Error.userVerification) { try Self.register(Example.noAttestation, relyingParty: strict) }
-        #expect(throws: Never.self) { try Self.register(Example.selfAttestation, relyingParty: strict) }
+        #expect(throws: W3C.WebAuthn.Error.userVerification) { try W3C.WebAuthn.Test.register(Example.noAttestation, relyingParty: strict) }
+        #expect(throws: Never.self) { try W3C.WebAuthn.Test.register(Example.selfAttestation, relyingParty: strict) }
     }
 
     @Test
@@ -100,7 +106,7 @@ struct `W3C WebAuthn Tests` {
                 clientDataJSON: hex(vector.registrationClientDataJSON),
                 attestationObject: hex(vector.attestationObject),
                 challenge: hex(vector.authenticationChallenge),
-                relyingParty: Self.examples
+                relyingParty: W3C.WebAuthn.Test.examples
             )
         }
         let otherOrigin = W3C.WebAuthn.RelyingParty(
@@ -110,7 +116,7 @@ struct `W3C WebAuthn Tests` {
             userVerification: .preferred
         )
         #expect(throws: W3C.WebAuthn.Error.origin("https://example.org")) {
-            try Self.register(vector, relyingParty: otherOrigin)
+            try W3C.WebAuthn.Test.register(vector, relyingParty: otherOrigin)
         }
         let otherID = W3C.WebAuthn.RelyingParty(
             id: "example.com",
@@ -118,7 +124,7 @@ struct `W3C WebAuthn Tests` {
             origins: ["https://example.org"],
             userVerification: .preferred
         )
-        #expect(throws: W3C.WebAuthn.Error.relyingPartyID) { try Self.register(vector, relyingParty: otherID) }
+        #expect(throws: W3C.WebAuthn.Error.relyingPartyID) { try W3C.WebAuthn.Test.register(vector, relyingParty: otherID) }
     }
 
     @Test
@@ -129,7 +135,7 @@ struct `W3C WebAuthn Tests` {
             origins: ["https://example.org"],
             userVerification: .preferred
         )
-        #expect(throws: W3C.WebAuthn.Error.crossOrigin) { try Self.register(Example.crossOrigin, relyingParty: sameOrigin) }
+        #expect(throws: W3C.WebAuthn.Error.crossOrigin) { try W3C.WebAuthn.Test.register(Example.crossOrigin, relyingParty: sameOrigin) }
         let noTopOrigins = W3C.WebAuthn.RelyingParty(
             id: "example.org",
             name: "Example",
@@ -137,21 +143,21 @@ struct `W3C WebAuthn Tests` {
             userVerification: .preferred,
             allowsCrossOrigin: true
         )
-        #expect(throws: Never.self) { try Self.register(Example.crossOrigin, relyingParty: noTopOrigins) }
-        #expect(throws: W3C.WebAuthn.Error.crossOrigin) { try Self.register(Example.topOrigin, relyingParty: noTopOrigins) }
+        #expect(throws: Never.self) { try W3C.WebAuthn.Test.register(Example.crossOrigin, relyingParty: noTopOrigins) }
+        #expect(throws: W3C.WebAuthn.Error.crossOrigin) { try W3C.WebAuthn.Test.register(Example.topOrigin, relyingParty: noTopOrigins) }
     }
 
     @Test
     func `a registration's client data is not an assertion's`() throws {
         let vector = Example.noAttestation
-        let credential = try Self.register(vector)
+        let credential = try W3C.WebAuthn.Test.register(vector)
         #expect(throws: W3C.WebAuthn.Error.type("webauthn.create")) {
             try W3C.WebAuthn.Assertion.verify(
                 clientDataJSON: hex(vector.registrationClientDataJSON),
                 authenticatorData: hex(vector.authenticatorData),
                 signature: hex(vector.signature),
                 challenge: hex(vector.registrationChallenge),
-                relyingParty: Self.examples,
+                relyingParty: W3C.WebAuthn.Test.examples,
                 credential: credential
             )
         }
@@ -160,15 +166,15 @@ struct `W3C WebAuthn Tests` {
     @Test
     func `a signature that does not verify is refused`() throws {
         let vector = Example.noAttestation
-        let credential = try Self.register(vector)
+        let credential = try W3C.WebAuthn.Test.register(vector)
         var signature = hex(vector.signature)
-        signature[signature.count - 1] ^= 0x01
+        signature[signature.endIndex - 1] ^= 0x01
         #expect(throws: W3C.WebAuthn.Error.signature) {
-            try Self.authenticate(vector, credential: credential, signature: signature)
+            try W3C.WebAuthn.Test.authenticate(vector, credential: credential, signature: signature)
         }
-        let other = try Self.register(Example.selfAttestation)
+        let other = try W3C.WebAuthn.Test.register(Example.selfAttestation)
         #expect(throws: W3C.WebAuthn.Error.signature) {
-            try Self.authenticate(
+            try W3C.WebAuthn.Test.authenticate(
                 vector,
                 credential: W3C.WebAuthn.Credential(
                     id: credential.id,
@@ -187,17 +193,17 @@ struct `W3C WebAuthn Tests` {
     @Test
     func `a counter that does not increase is refused`() throws {
         let vector = Example.noAttestation
-        var credential = try Self.register(vector)
+        var credential = try W3C.WebAuthn.Test.register(vector)
         credential.signCount = 5
         #expect(throws: W3C.WebAuthn.Error.counter(stored: 5, received: 0)) {
-            try Self.authenticate(vector, credential: credential)
+            try W3C.WebAuthn.Test.authenticate(vector, credential: credential)
         }
     }
 
     @Test
     func `backup eligibility may not change`() throws {
         let vector = Example.noAttestation
-        let credential = try Self.register(vector)
+        let credential = try W3C.WebAuthn.Test.register(vector)
         let changed = W3C.WebAuthn.Credential(
             id: credential.id,
             publicKey: credential.publicKey,
@@ -208,7 +214,7 @@ struct `W3C WebAuthn Tests` {
             userVerified: false,
             attestationFormat: "none"
         )
-        #expect(throws: W3C.WebAuthn.Error.backupState) { try Self.authenticate(vector, credential: changed) }
+        #expect(throws: W3C.WebAuthn.Error.backupState) { try W3C.WebAuthn.Test.authenticate(vector, credential: changed) }
     }
 
     @Test

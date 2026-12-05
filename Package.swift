@@ -60,7 +60,7 @@ let package = Package(
                 .product(name: "W3C", package: "w3c"),
                 .product(name: "RFC 9053", package: "ietf-rfc-9053"),
                 .product(name: "RFC 8259", package: "ietf-rfc-8259"),
-                .product(name: "RFC 4648", package: "ietf-rfc-4648"),
+                .product(name: "IETF RFC 4648", package: "ietf-rfc-4648"),
                 .product(name: "ISO 8824", package: "iso-8824"),
                 .product(name: "ISO 8825", package: "iso-8825"),
                 .product(name: "FIPS 186-5", package: "fips-186-5"),

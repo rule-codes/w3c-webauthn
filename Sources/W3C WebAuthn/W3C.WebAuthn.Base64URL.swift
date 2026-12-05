@@ -1,6 +1,6 @@
 internal import ASCII
 internal import Byte
-internal import RFC_4648
+internal import IETF_RFC_4648
 import W3C
 
 extension W3C.WebAuthn {
@@ -12,7 +12,7 @@ extension W3C.WebAuthn {
 extension W3C.WebAuthn.Base64URL {
 
     static func encode(_ bytes: [UInt8]) -> String {
-        let codes = IETF.RFC.`4648`.Base64.URL.encode(bytes.map(Byte.init(_:)), padding: false)
+        let codes = IETF.RFC.`4648`.Base64.URL.encode(bytes.map(Byte.init(_:)), padding: .omitted)
         return String(decoding: codes.map(\.underlying), as: UTF8.self)
     }
 

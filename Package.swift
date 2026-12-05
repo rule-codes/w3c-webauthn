@@ -58,8 +58,8 @@ let package = Package(
             name: "W3C WebAuthn",
             dependencies: [
                 .product(name: "W3C", package: "w3c"),
-                .product(name: "RFC 9053", package: "ietf-rfc-9053"),
-                .product(name: "RFC 8259", package: "ietf-rfc-8259"),
+                .product(name: "IETF RFC 9053", package: "ietf-rfc-9053"),
+                .product(name: "IETF RFC 8259", package: "ietf-rfc-8259"),
                 .product(name: "IETF RFC 4648", package: "ietf-rfc-4648"),
                 .product(name: "ISO 8824", package: "iso-8824"),
                 .product(name: "ISO 8825", package: "iso-8825"),
@@ -73,7 +73,7 @@ let package = Package(
             name: "W3C WebAuthn Tests",
             dependencies: [
                 .target(name: "W3C WebAuthn"),
-                .product(name: "RFC 8259", package: "ietf-rfc-8259"),
+                .product(name: "IETF RFC 8259", package: "ietf-rfc-8259"),
             ]
         ),
     ],

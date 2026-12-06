@@ -33,9 +33,3 @@ extension W3C.WebAuthn.AuthenticatorData.Options {
     /// ED: extension data follows.
     public static let extensionData = Self(rawValue: 0x80)
 }
-
-extension W3C.WebAuthn {
-
-    @available(*, deprecated, renamed: "W3C.WebAuthn.AuthenticatorData.Options")
-    public typealias Flags = AuthenticatorData.Options
-}

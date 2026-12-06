@@ -50,25 +50,3 @@ extension W3C.WebAuthn.RequestOptions {
         return IETF.RFC.`8259`.Encode.encode(.object(IETF.RFC.`8259`.Object(options)))
     }
 }
-
-extension W3C.WebAuthn.RequestOptions {
-
-    @available(*, deprecated, message: "rewrite: RequestOptions.init(relyingParty: $0, challenge: $1, timeout: .milliseconds($2), allowCredentials: $3)")
-    public init(
-        relyingParty: W3C.WebAuthn.RelyingParty,
-        challenge: [UInt8],
-        timeout: Int,
-        allowCredentials: [W3C.WebAuthn.CredentialDescriptor]
-    ) {
-        self.init(relyingParty: relyingParty, challenge: challenge, timeout: .milliseconds(timeout), allowCredentials: allowCredentials)
-    }
-
-    @available(*, deprecated, message: "rewrite: RequestOptions.init(relyingParty: $0, challenge: $1, timeout: .milliseconds($2))")
-    public init(
-        relyingParty: W3C.WebAuthn.RelyingParty,
-        challenge: [UInt8],
-        timeout: Int
-    ) {
-        self.init(relyingParty: relyingParty, challenge: challenge, timeout: .milliseconds(timeout))
-    }
-}

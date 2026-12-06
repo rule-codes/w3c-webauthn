@@ -15,7 +15,7 @@ struct `Response Tests` {
             for (offset, byte) in chunk.enumerated() {
                 value |= Int(byte) << (16 - 8 * offset)
             }
-            (0...chunk.count).forEach { position in
+            for position in (0...chunk.count) {
                 text.append(alphabet[(value >> (18 - 6 * position)) & 0x3f])
             }
             index += 3

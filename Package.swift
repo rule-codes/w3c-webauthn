@@ -37,11 +37,11 @@ let package = Package(
             branch: "main"
         ),
         .package(
-            url: "https://github.com/rule-codes/fips-186-5",
+            url: "https://github.com/rule-codes/nist-fips-186-5",
             branch: "main"
         ),
         .package(
-            url: "https://github.com/rule-codes/fips-180-4",
+            url: "https://github.com/rule-codes/nist-fips-180-4",
             branch: "main"
         ),
         .package(
@@ -63,8 +63,8 @@ let package = Package(
                 .product(name: "IETF RFC 4648", package: "ietf-rfc-4648"),
                 .product(name: "ISO 8824", package: "iso-8824"),
                 .product(name: "ISO 8825", package: "iso-8825"),
-                .product(name: "FIPS 186-5", package: "fips-186-5"),
-                .product(name: "FIPS 180-4", package: "fips-180-4"),
+                .product(name: "FIPS 186-5", package: "nist-fips-186-5"),
+                .product(name: "FIPS 180-4", package: "nist-fips-180-4"),
                 .product(name: "Byte", package: "byte"),
                 .product(name: "ASCII", package: "ascii"),
             ]

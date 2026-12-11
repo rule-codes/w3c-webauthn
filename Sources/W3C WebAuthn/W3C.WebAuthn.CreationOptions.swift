@@ -3,28 +3,20 @@ public import W3C
 
 extension W3C.WebAuthn {
 
-    /// The options of a registration (`PublicKeyCredentialCreationOptions`, section 5.4), for a discoverable
-    /// credential (a passkey) with no attestation.
-    public struct CreationOptions: Sendable, Hashable {
+    @frozen public struct CreationOptions: Sendable, Hashable {
 
         public let relyingParty: RelyingParty
 
-        /// The user handle: random bytes per account, never personal data (section 14.6.1). At most 64 bytes.
         public let userID: [UInt8]
 
-        /// The account's name, such as an email address, shown to tell accounts apart.
         public let userName: String
 
-        /// The name shown for the account.
         public let userDisplayName: String
 
-        /// The challenge: at least 16 random bytes, used once.
         public let challenge: [UInt8]
 
-        /// How long the browser waits, in whole milliseconds.
         public let timeout: Int
 
-        /// Credentials the user already has, so the same authenticator is not registered twice.
         public let excludeCredentials: [CredentialDescriptor]
 
         public init(
@@ -51,8 +43,6 @@ extension W3C.WebAuthn {
 
 extension W3C.WebAuthn.CreationOptions {
 
-    /// The options as `PublicKeyCredentialCreationOptionsJSON` (section 5.1.5), for the browser's
-    /// `PublicKeyCredential.parseCreationOptionsFromJSON`.
     public var json: [UInt8] {
         typealias Members = [(key: String, value: IETF.RFC.`8259`.Value)]
         let parameters: [IETF.RFC.`8259`.Value] = relyingParty.algorithms.map { algorithm in

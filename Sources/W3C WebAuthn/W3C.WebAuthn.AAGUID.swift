@@ -2,20 +2,15 @@ public import W3C
 
 extension W3C.WebAuthn {
 
-    /// The authenticator model's identifier (section 6.5.1): 16 bytes, all zero when the authenticator does not
-    /// say which model it is.
-    public struct AAGUID: Sendable, Hashable {
+    @frozen public struct AAGUID: Sendable, Hashable {
 
-        /// The 16 bytes.
         public let bytes: [UInt8]
 
-        /// An AAGUID from exactly 16 bytes.
         public init?(bytes: [UInt8]) {
             guard bytes.count == 16 else { return nil }
             self.bytes = bytes
         }
 
-        /// An AAGUID from 32 hex digits, either case; dashes, as in the usual UUID form, are ignored.
         public init?(hex text: String) {
             let digits = Array(text.utf8.filter { $0 != UInt8(ascii: "-") })
             guard digits.count == 32 else { return nil }
@@ -38,13 +33,10 @@ extension W3C.WebAuthn {
 
 extension W3C.WebAuthn.AAGUID {
 
-    /// The AAGUID of an authenticator that does not name its model.
     public static let zero = Self(uncheckedBytes: [UInt8](repeating: 0, count: 16))
 
-    /// Whether the authenticator left its model unnamed.
     public var isZero: Bool { bytes.allSatisfy { $0 == 0 } }
 
-    /// The 32 lowercase hex digits, without dashes.
     public var hex: String {
         let digits = Array("0123456789abcdef".utf8)
         var text: [UInt8] = []

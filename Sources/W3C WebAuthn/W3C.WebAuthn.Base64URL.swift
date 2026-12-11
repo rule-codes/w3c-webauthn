@@ -5,7 +5,6 @@ import W3C
 
 extension W3C.WebAuthn {
 
-    /// Base64url without padding, the encoding of binary members in WebAuthn's JSON (section 5.1).
     enum Base64URL {}
 }
 

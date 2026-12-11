@@ -3,23 +3,16 @@ public import W3C
 
 extension W3C.WebAuthn {
 
-    /// A registration as the browser writes it with `PublicKeyCredential.toJSON()` (`RegistrationResponseJSON`,
-    /// section 5.1.3).
-    public struct RegistrationResponse: Sendable, Hashable {
+    @frozen public struct RegistrationResponse: Sendable, Hashable {
 
-        /// `rawId`: the credential ID.
         public let id: [UInt8]
 
-        /// `response.clientDataJSON`.
         public let clientDataJSON: [UInt8]
 
-        /// `response.attestationObject`.
         public let attestationObject: [UInt8]
 
-        /// `response.transports`, when the browser gave them.
         public let transports: [Transport]
 
-        /// The response from its JSON value.
         public init(_ value: IETF.RFC.`8259`.Value) throws(W3C.WebAuthn.Error) {
             guard value["type"]?.string == "public-key",
                 let id = value["rawId"]?.string.flatMap(W3C.WebAuthn.Base64URL.decode),

@@ -3,9 +3,7 @@ public import W3C
 
 extension W3C.WebAuthn {
 
-    /// `AuthenticatorTransport` (section 5.8.4): how the browser may reach an authenticator. Open, so values a
-    /// browser adds later are kept.
-    public struct Transport: RawRepresentable, Sendable, Hashable {
+    @frozen public struct Transport: RawRepresentable, Sendable, Hashable {
 
         public let rawValue: String
 
@@ -27,6 +25,5 @@ extension W3C.WebAuthn.Transport {
 
 extension W3C.WebAuthn.Transport {
 
-    /// The transport as a JSON string, its name in `AuthenticatorTransport`.
     var json: IETF.RFC.`8259`.Value { .string(rawValue) }
 }

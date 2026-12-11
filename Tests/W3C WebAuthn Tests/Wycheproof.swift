@@ -1,7 +1,5 @@
 import Testing
 
-/// Wycheproof `ecdsa_secp256r1_sha256_test.json` (github.com/C2SP/wycheproof, testvectors_v1),
-/// 484 tests: ECDSA over P-256 with SHA-256, signatures as DER `Ecdsa-Sig-Value`, as WebAuthn sends them.
 enum Wycheproof {
 
     struct Test: Sendable, CustomTestStringConvertible {

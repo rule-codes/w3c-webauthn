@@ -2,23 +2,11 @@ public import W3C
 
 extension W3C.WebAuthn {
 
-    /// Verifying a registration ceremony (section 7.1).
-    public enum Registration {}
+    @frozen public enum Registration {}
 }
 
 extension W3C.WebAuthn.Registration {
 
-    /// The credential a registration created, after every check of section 7.1 this package can make.
-    ///
-    /// - Parameters:
-    ///   - clientDataJSON: `response.clientDataJSON`.
-    ///   - attestationObject: `response.attestationObject`.
-    ///   - challenge: the challenge the relying party issued for this ceremony; it must be used once only.
-    ///   - relyingParty: what the relying party accepts.
-    ///
-    /// Attestation formats `none` and `packed` self attestation are verified; any other format, and `packed`
-    /// with a certificate chain, is refused, since no trust anchors are configured. The relying party still
-    /// checks that the credential ID is not registered already (step 25).
     public static func verify(
         clientDataJSON: [UInt8],
         attestationObject: [UInt8],

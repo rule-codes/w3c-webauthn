@@ -3,21 +3,14 @@ public import W3C
 
 extension W3C.WebAuthn {
 
-    /// The options of an authentication (`PublicKeyCredentialRequestOptions`, section 5.5).
-    ///
-    /// With no allowed credentials the browser offers the user's discoverable credentials for the RP ID, which
-    /// is what the autofill prompt (conditional mediation) uses.
-    public struct RequestOptions: Sendable, Hashable {
+    @frozen public struct RequestOptions: Sendable, Hashable {
 
         public let relyingParty: RelyingParty
 
-        /// The challenge: at least 16 random bytes, used once.
         public let challenge: [UInt8]
 
-        /// How long the browser waits, in whole milliseconds.
         public let timeout: Int
 
-        /// The credentials that may answer; empty for discoverable credentials.
         public let allowCredentials: [CredentialDescriptor]
 
         public init(
@@ -37,8 +30,6 @@ extension W3C.WebAuthn {
 
 extension W3C.WebAuthn.RequestOptions {
 
-    /// The options as `PublicKeyCredentialRequestOptionsJSON` (section 5.1.6), for the browser's
-    /// `PublicKeyCredential.parseRequestOptionsFromJSON`.
     public var json: [UInt8] {
         let options: [(key: String, value: IETF.RFC.`8259`.Value)] = [
             ("challenge", .string(W3C.WebAuthn.Base64URL.encode(challenge))),

@@ -2,25 +2,18 @@ public import W3C
 
 extension W3C.WebAuthn {
 
-    /// Authenticator data (section 6.1): the RP ID hash, the flags, the signature counter, and, when the flags
-    /// say so, attested credential data and extensions.
-    public struct AuthenticatorData: Sendable, Hashable {
+    @frozen public struct AuthenticatorData: Sendable, Hashable {
 
-        /// The bytes exactly as received; an assertion's signature covers them.
         public let bytes: [UInt8]
 
-        /// `rpIdHash`: the SHA-256 of the RP ID the authenticator scoped the credential to.
         public let relyingPartyIDHash: [UInt8]
 
         public let flags: Options
 
-        /// `signCount`: zero when the authenticator keeps no counter.
         public let signCount: UInt32
 
-        /// Present when the AT flag is set: in a registration's authenticator data.
         public let attestedCredentialData: AttestedCredentialData?
 
-        /// The extension outputs, a CBOR map, present when the ED flag is set.
         public let extensions: IETF.RFC.`8949`.Value?
 
         public init(_ bytes: [UInt8]) throws(W3C.WebAuthn.Error) {
@@ -84,8 +77,6 @@ extension W3C.WebAuthn {
 
 extension W3C.WebAuthn.AuthenticatorData {
 
-    /// Steps 13 to 16 of section 7.1 and 15 to 18 of section 7.2: the RP ID hash, user presence, user
-    /// verification when required, and a backup state that is possible.
     func verify(relyingParty: W3C.WebAuthn.RelyingParty) throws(W3C.WebAuthn.Error) {
         guard W3C.WebAuthn.constantTimeEqual(relyingPartyIDHash, relyingParty.idHash) else { throw .relyingPartyID }
         guard flags.contains(.userPresent) else { throw .userPresence }

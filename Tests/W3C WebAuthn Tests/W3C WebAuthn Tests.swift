@@ -8,7 +8,6 @@ extension W3C.WebAuthn {
 }
 
 extension W3C.WebAuthn.Test {
-    /// The relying party of section 16, accepting every example's context.
     static let examples = W3C.WebAuthn.RelyingParty(
         id: "example.org",
         name: "Example",

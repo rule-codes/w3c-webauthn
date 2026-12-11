@@ -1,7 +1,5 @@
 import Testing
 
-/// The ES256 examples of W3C Web Authentication Level 3, section 16 (Test Vectors), with RP ID `example.org`,
-/// origin `https://example.org` and, where used, top origin `https://example.com`.
 enum Example {
 
     struct Vector: Sendable, CustomTestStringConvertible {
@@ -18,7 +16,6 @@ enum Example {
         var testDescription: String { name }
     }
 
-    /// ES256 Credential with No Attestation
     static let noAttestation = Vector(
         name: "ES256 Credential with No Attestation",
         registrationChallenge: "00c30fb78531c464d2b6771dab8d7b603c01162f2fa486bea70f283ae556e130",
@@ -42,7 +39,6 @@ enum Example {
         signature: "3046022100f50a4e2e4409249c4a853ba361282f09841df4dd4547a13a87780218deffcd380221008480ac0f0b93538174f575bf11a1dd5d78c6e486013f937295ea13653e331e87"
     )
 
-    /// ES256 Credential with Self Attestation
     static let selfAttestation = Vector(
         name: "ES256 Credential with Self Attestation",
         registrationChallenge: "7869c2b772d4b58eba9378cf8f29e26cf935aa77df0da89fa99c0bdc0a76f7e5",
@@ -68,7 +64,6 @@ enum Example {
         signature: "304402203310b9431903c401f1be2bdc8d23a4007682dbbddcf846994947b7f465daf84002204e94dd00047b316061b3b99772b7efd95994a83ef584b3b6b825ea3550251b66"
     )
 
-    /// ES256 Credential with \"crossOrigin\": true in clientDataJSON
     static let crossOrigin = Vector(
         name: "ES256 Credential with \"crossOrigin\": true in clientDataJSON",
         registrationChallenge: "3be5aacd03537142472340ab5969f240f1d87716e20b6807ac230655fa4b3b49",
@@ -93,7 +88,6 @@ enum Example {
         signature: "3046022100eb12fcf23b12764c0f122e22371fab92e283879fd798f38ee1841c951b6e40e7022100c76237ff9db77b3c56f30837cda6a09acfa2e915544e609c0733b1184036d1cf"
     )
 
-    /// ES256 Credential with \"topOrigin\" in clientDataJSON
     static let topOrigin = Vector(
         name: "ES256 Credential with \"topOrigin\" in clientDataJSON",
         registrationChallenge: "4e1f4c6198699e33c14f192153f49d7e0e8e3577d5ac416c5f3adc92a41f27e5",
@@ -118,7 +112,6 @@ enum Example {
         signature: "3045022100b5a70c81780d5fcc9a4f2ae9caae99058f8accaf58b91fb59329646c28ac6ffc022012e101c165db3c8e9957f0c54dd6ca9b56bc3bd2f280bd2faa6c1d02c6e5c171"
     )
 
-    /// ES256 Credential with very long credential ID
     static let longCredentialID = Vector(
         name: "ES256 Credential with very long credential ID",
         registrationChallenge: "1113c7265ccf5e65124282fa1d7819a7a14cb8539aa4cdbec7487e5f35d8ec6c",

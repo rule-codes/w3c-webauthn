@@ -4,28 +4,18 @@ public import W3C
 
 extension W3C.WebAuthn {
 
-    /// The client data the browser collected for a ceremony (`CollectedClientData`, section 5.8.1), read from
-    /// `clientDataJSON`.
-    ///
-    /// Members this package does not know are ignored, as section 5.8.1.2 allows.
-    public struct ClientData: Sendable, Hashable {
+    @frozen public struct ClientData: Sendable, Hashable {
 
-        /// The bytes of `clientDataJSON` exactly as received; their hash is what the authenticator signed.
         public let json: [UInt8]
 
-        /// `webauthn.create` or `webauthn.get`.
         public let type: String
 
-        /// The challenge, decoded from base64url.
         public let challenge: [UInt8]
 
-        /// The origin of the document that called WebAuthn.
         public let origin: String
 
-        /// Whether the call came from a frame whose origin differs from the top-level document's.
         public let crossOrigin: Bool
 
-        /// The origin of the top-level document, present when it differs from `origin`.
         public let topOrigin: String?
 
         public init(json: [UInt8]) throws(W3C.WebAuthn.Error) {
@@ -64,14 +54,11 @@ extension W3C.WebAuthn {
 
 extension W3C.WebAuthn.ClientData {
 
-    /// The SHA-256 of `json`.
     public var hash: [UInt8] { W3C.WebAuthn.sha256(json) }
 }
 
 extension W3C.WebAuthn.ClientData {
 
-    /// Steps 7 to 10 of section 7.1, and 10 to 13 of section 7.2: the type, the challenge, the origin and the
-    /// cross-origin context.
     func verify(
         type expectedType: String,
         challenge expectedChallenge: [UInt8],
@@ -91,7 +78,6 @@ extension W3C.WebAuthn.ClientData {
 
 extension W3C.WebAuthn {
 
-    /// Whether `a` and `b` are equal, in time that depends only on their lengths.
     static func constantTimeEqual(_ a: [UInt8], _ b: [UInt8]) -> Bool {
         guard a.count == b.count else { return false }
         var difference: UInt8 = 0

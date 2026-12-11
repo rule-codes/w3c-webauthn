@@ -3,9 +3,7 @@ public import W3C
 
 extension W3C.WebAuthn {
 
-    /// `PublicKeyCredentialDescriptor` (section 5.8.3): a credential named in `excludeCredentials` or
-    /// `allowCredentials`.
-    public struct CredentialDescriptor: Sendable, Hashable {
+    @frozen public struct CredentialDescriptor: Sendable, Hashable {
 
         public let id: [UInt8]
 

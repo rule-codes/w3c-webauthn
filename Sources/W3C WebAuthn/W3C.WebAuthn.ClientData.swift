@@ -54,7 +54,7 @@ extension W3C.WebAuthn {
 
 extension W3C.WebAuthn.ClientData {
 
-    public var hash: [UInt8] { W3C.WebAuthn.sha256(json) }
+    public var hash: [UInt8] { W3C.WebAuthn.sha256(json.span.bytes) }
 }
 
 extension W3C.WebAuthn.ClientData {

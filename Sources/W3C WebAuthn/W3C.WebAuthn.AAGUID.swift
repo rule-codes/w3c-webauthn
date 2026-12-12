@@ -12,15 +12,18 @@ extension W3C.WebAuthn {
         }
 
         public init?(hex text: String) {
-            let digits = Array(text.utf8.filter { $0 != UInt8(ascii: "-") })
-            guard digits.count == 32 else { return nil }
+            guard text.utf8.count(where: { $0 != UInt8(ascii: "-") }) == 32 else { return nil }
             var bytes: [UInt8] = []
             bytes.reserveCapacity(16)
-            var index = 0
-            while index < 32 {
-                guard let high = Self.value(digits[index]), let low = Self.value(digits[index + 1]) else { return nil }
-                bytes.append(high << 4 | low)
-                index += 2
+            var high: UInt8?
+            for digit in text.utf8 where digit != UInt8(ascii: "-") {
+                guard let value = Self.value(digit) else { return nil }
+                if let first = high {
+                    bytes.append(first << 4 | value)
+                    high = nil
+                } else {
+                    high = value
+                }
             }
             self.bytes = bytes
         }
@@ -38,14 +41,17 @@ extension W3C.WebAuthn.AAGUID {
     public var isZero: Bool { bytes.allSatisfy { $0 == 0 } }
 
     public var hex: String {
-        let digits = Array("0123456789abcdef".utf8)
-        var text: [UInt8] = []
-        text.reserveCapacity(32)
-        for byte in bytes {
-            text.append(digits[Int(byte >> 4)])
-            text.append(digits[Int(byte & 0x0f)])
+        String(unsafeUninitializedCapacity: bytes.count * 2) { buffer in
+            for (index, byte) in bytes.enumerated() {
+                unsafe buffer[2 * index] = Self.digit(byte >> 4)
+                unsafe buffer[2 * index + 1] = Self.digit(byte & 0x0f)
+            }
+            return bytes.count * 2
         }
-        return String(decoding: text, as: UTF8.self)
+    }
+
+    static func digit(_ value: UInt8) -> UInt8 {
+        value < 10 ? UInt8(ascii: "0") + value : UInt8(ascii: "a") + value - 10
     }
 
     static func value(_ digit: UInt8) -> UInt8? {

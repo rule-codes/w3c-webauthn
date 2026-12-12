@@ -24,7 +24,8 @@ extension W3C.WebAuthn.RelatedOrigins {
     }
 
     public var json: [UInt8] {
-        let listed = origins.sorted().map { IETF.RFC.`8259`.Value.string($0) }
+        var listed = origins.map { IETF.RFC.`8259`.Value.string($0) }
+        listed.sort { ($0.string ?? "") < ($1.string ?? "") }
         return IETF.RFC.`8259`.Encode.encode(.object(IETF.RFC.`8259`.Object([("origins", .array(IETF.RFC.`8259`.Array(listed)))])))
     }
 }

@@ -40,5 +40,5 @@ extension W3C.WebAuthn {
 
 extension W3C.WebAuthn.RelyingParty {
 
-    public var idHash: [UInt8] { W3C.WebAuthn.sha256(Array(id.utf8)) }
+    public var idHash: [UInt8] { W3C.WebAuthn.sha256(id.utf8.span.bytes) }
 }

@@ -56,45 +56,53 @@
             "3046022100f50a4e2e4409249c4a853ba361282f09841df4dd4547a13a87780218deffcd380221008480ac0f0b93538174f575bf11a1dd5d78c6e486013f937295ea13653e331e87"
         )
 
-        static let credential = try? W3C.WebAuthn.Registration.verify(
-            clientDataJSON: registrationClientData,
-            attestationObject: attestationObject,
-            challenge: registrationChallenge,
-            relyingParty: party
-        )
+        static let credential: W3C.WebAuthn.Credential? = {
+            do {
+                return try W3C.WebAuthn.Registration.verify(
+                    clientDataJSON: registrationClientData,
+                    attestationObject: attestationObject,
+                    challenge: registrationChallenge,
+                    relyingParty: party
+                )
+            } catch {
+                return nil
+            }
+        }()
 
         @Test
         func `W3C.WebAuthn.ClientData.init(json:) parses the client data JSON`() {
             Self.record("W3C.WebAuthn.ClientData.init(json:)", expected: 14) {
-                Benchmark.consume(try? W3C.WebAuthn.ClientData(json: Self.registrationClientData))
+                do { Benchmark.consume(try W3C.WebAuthn.ClientData(json: Self.registrationClientData)) } catch {}
             }
         }
 
         @Test
         func `W3C.WebAuthn.AttestationObject.init(_:) decodes the CBOR object`() {
             Self.record("W3C.WebAuthn.AttestationObject.init(_:)", expected: 14) {
-                Benchmark.consume(try? W3C.WebAuthn.AttestationObject(Self.attestationObject))
+                do { Benchmark.consume(try W3C.WebAuthn.AttestationObject(Self.attestationObject)) } catch {}
             }
         }
 
         @Test
         func `W3C.WebAuthn.PublicKey.init(cose:algorithms:) decodes the COSE key`() {
             Self.record("W3C.WebAuthn.PublicKey.init(cose:algorithms:)", expected: 6) {
-                Benchmark.consume(try? W3C.WebAuthn.PublicKey(cose: Self.key, algorithms: Self.party.algorithms))
+                do { Benchmark.consume(try W3C.WebAuthn.PublicKey(cose: Self.key, algorithms: Self.party.algorithms)) } catch {}
             }
         }
 
         @Test
         func `W3C.WebAuthn.Registration.verify checks a registration`() {
             Self.record("W3C.WebAuthn.Registration.verify(clientDataJSON:attestationObject:challenge:relyingParty:)", expected: 30) {
-                Benchmark.consume(
-                    try? W3C.WebAuthn.Registration.verify(
-                        clientDataJSON: Self.registrationClientData,
-                        attestationObject: Self.attestationObject,
-                        challenge: Self.registrationChallenge,
-                        relyingParty: Self.party
+                do {
+                    Benchmark.consume(
+                        try W3C.WebAuthn.Registration.verify(
+                            clientDataJSON: Self.registrationClientData,
+                            attestationObject: Self.attestationObject,
+                            challenge: Self.registrationChallenge,
+                            relyingParty: Self.party
+                        )
                     )
-                )
+                } catch {}
             }
         }
 
@@ -103,16 +111,18 @@
             guard let credential = Self.credential else { return }
             // swift-format-ignore
             Self.record("W3C.WebAuthn.Assertion.verify(clientDataJSON:authenticatorData:signature:challenge:relyingParty:credential:)", expected: 31) {
-                Benchmark.consume(
-                    try? W3C.WebAuthn.Assertion.verify(
-                        clientDataJSON: Self.authenticationClientData,
-                        authenticatorData: Self.authenticatorData,
-                        signature: Self.signature,
-                        challenge: Self.authenticationChallenge,
-                        relyingParty: Self.party,
-                        credential: credential
+                do {
+                    Benchmark.consume(
+                        try W3C.WebAuthn.Assertion.verify(
+                            clientDataJSON: Self.authenticationClientData,
+                            authenticatorData: Self.authenticatorData,
+                            signature: Self.signature,
+                            challenge: Self.authenticationChallenge,
+                            relyingParty: Self.party,
+                            credential: credential
+                        )
                     )
-                )
+                } catch {}
             }
         }
 

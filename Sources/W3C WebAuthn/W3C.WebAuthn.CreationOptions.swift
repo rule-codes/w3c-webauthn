@@ -46,9 +46,7 @@ extension W3C.WebAuthn.CreationOptions {
     public var json: [UInt8] {
         typealias Members = [(key: String, value: IETF.RFC.`8259`.Value)]
         let parameters: [IETF.RFC.`8259`.Value] = relyingParty.algorithms.map { algorithm in
-            // swift-linter:disable:next raw value access
-            // REASON: a COSE algorithm's `alg` is its registry integer; ietf-rfc-9053 gives the identifier no typed number.
-            let alg = IETF.RFC.`8259`.Value.number(IETF.RFC.`8259`.Number(Int(algorithm.rawValue)))
+            let alg = IETF.RFC.`8259`.Value.number(IETF.RFC.`8259`.Number(Int64(algorithm)))
             let members: Members = [("type", .string("public-key")), ("alg", alg)]
             return .object(IETF.RFC.`8259`.Object(members))
         }

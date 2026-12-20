@@ -64,7 +64,7 @@ let package = Package(
                 .product(name: "ISO 8824", package: "iso-8824"),
                 .product(name: "ISO 8825", package: "iso-8825"),
                 .product(name: "NIST FIPS 186-5", package: "nist-fips-186-5"),
-                .product(name: "FIPS 180-4", package: "nist-fips-180-4"),
+                .product(name: "NIST FIPS 180-4", package: "nist-fips-180-4"),
                 .product(name: "Byte", package: "byte"),
                 .product(name: "ASCII", package: "ascii"),
             ]

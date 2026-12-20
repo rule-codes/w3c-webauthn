@@ -1,5 +1,5 @@
 internal import Byte
-internal import FIPS_180_4
+internal import NIST_FIPS_180_4
 import W3C
 
 extension W3C.WebAuthn {

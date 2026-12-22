@@ -6,7 +6,7 @@ extension W3C.WebAuthn {
 
     @frozen public enum PublicKey: Sendable, Hashable {
 
-        case es256(NIST.FIPS.`186`.`5`.ECDSA.P256.PublicKey)
+        case es256(NIST.FIPS.`1865`.ECDSA.P256.PublicKey)
     }
 }
 
@@ -27,7 +27,7 @@ extension W3C.WebAuthn.PublicKey {
             }
             guard ec2.curve == .p256, case .coordinate(let y) = ec2.y else { throw .publicKey }
             do {
-                self = .es256(try NIST.FIPS.`186`.`5`.ECDSA.P256.PublicKey(x: ec2.x, y: y))
+                self = .es256(try NIST.FIPS.`1865`.ECDSA.P256.PublicKey(x: ec2.x, y: y))
             } catch {
                 throw .publicKey
             }
@@ -61,7 +61,7 @@ extension W3C.WebAuthn.PublicKey {
         }
     }
 
-    static func ecdsaSignature(der bytes: [UInt8]) -> NIST.FIPS.`186`.`5`.ECDSA.P256.Signature? {
+    static func ecdsaSignature(der bytes: [UInt8]) -> NIST.FIPS.`1865`.ECDSA.P256.Signature? {
         do {
             let node = try ISO.`8825`.DER.parse(bytes)
             let (r, s) = try ISO.`8825`.DER.sequence(node, identifier: .sequence) {
@@ -70,7 +70,7 @@ extension W3C.WebAuthn.PublicKey {
                 let s = try ArraySlice<UInt8>(derEncoded: &nodes)
                 return (r, s)
             }
-            return try NIST.FIPS.`186`.`5`.ECDSA.P256.Signature(r: Array(r), s: Array(s))
+            return try NIST.FIPS.`1865`.ECDSA.P256.Signature(r: Array(r), s: Array(s))
         } catch {
             return nil
         }

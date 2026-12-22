@@ -3,7 +3,7 @@ public import W3C
 
 extension W3C.WebAuthn {
 
-    @frozen public struct Transport: RawRepresentable, Sendable, Hashable {
+    @frozen public struct Transport: RawRepresentable, Hashable {
 
         public let rawValue: String
 

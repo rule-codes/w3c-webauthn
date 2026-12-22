@@ -4,7 +4,7 @@ public import W3C
 
 extension W3C.WebAuthn {
 
-    @frozen public enum PublicKey: Sendable, Hashable {
+    @frozen public enum PublicKey: Hashable {
 
         case es256(NIST.FIPS.`1865`.ECDSA.P256.PublicKey)
     }

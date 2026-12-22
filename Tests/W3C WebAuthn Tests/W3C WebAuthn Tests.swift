@@ -259,6 +259,18 @@ extension W3C.WebAuthn.Test.Unit {
             + #""allowCredentials":[],"userVerification":"required"}"#
         #expect(String(decoding: options.json, as: UTF8.self) == expected)
     }
+
+    @Test
+    func `request options name each credential they allow`() {
+        let relyingParty = W3C.WebAuthn.RelyingParty(id: "example.org", name: "Example", origins: ["https://example.org"])
+        let options = W3C.WebAuthn.RequestOptions(
+            relyingParty: relyingParty,
+            challenge: Array(0..<16),
+            allowCredentials: [W3C.WebAuthn.CredentialDescriptor(id: [1, 2, 3], transports: [.internal])]
+        )
+        let expected = #""allowCredentials":[{"type":"public-key","id":"AQID","transports":["internal"]}]"#
+        #expect(String(decoding: options.json, as: UTF8.self).contains(expected))
+    }
 }
 
 @Suite

@@ -45,6 +45,20 @@ struct `Response Tests` {
     }
 
     @Test
+    func `a registration that names no transports has none`() throws {
+        let vector = Example.noAttestation
+        let response: IETF.RFC.`8259`.Value = [
+            "rawId": .string(Self.base64URL(hex(vector.credentialID))),
+            "type": "public-key",
+            "response": [
+                "clientDataJSON": .string(Self.base64URL(hex(vector.registrationClientDataJSON))),
+                "attestationObject": .string(Self.base64URL(hex(vector.attestationObject))),
+            ],
+        ]
+        #expect(try W3C.WebAuthn.RegistrationResponse(response).transports == [])
+    }
+
+    @Test
     func `an assertion in the browser's JSON form is read, with or without a user handle`() throws {
         let vector = Example.noAttestation
         let id = Self.base64URL(hex(vector.credentialID))

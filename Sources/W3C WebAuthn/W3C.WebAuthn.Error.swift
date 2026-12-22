@@ -2,7 +2,7 @@ public import W3C
 
 extension W3C.WebAuthn {
 
-    @frozen public enum Error: Swift.Error, Sendable, Equatable {
+    @frozen public enum Error: Swift.Error, Equatable {
 
         case response
 
@@ -45,3 +45,5 @@ extension W3C.WebAuthn {
         case counter(stored: UInt32, received: UInt32)
     }
 }
+
+extension W3C.WebAuthn.Error: Swift.Hashable {}

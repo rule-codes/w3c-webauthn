@@ -2,7 +2,7 @@ public import W3C
 
 extension W3C.WebAuthn {
 
-    @frozen public struct AuthenticatorData: Sendable, Hashable {
+    @frozen public struct AuthenticatorData: Hashable {
 
         public let bytes: [UInt8]
 

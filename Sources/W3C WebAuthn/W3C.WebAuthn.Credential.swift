@@ -2,7 +2,7 @@ public import W3C
 
 extension W3C.WebAuthn {
 
-    @frozen public struct Credential: Sendable, Hashable {
+    @frozen public struct Credential: Hashable {
 
         public let id: [UInt8]
 

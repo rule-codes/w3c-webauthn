@@ -3,7 +3,7 @@ public import W3C
 
 extension W3C.WebAuthn {
 
-    @frozen public struct RelatedOrigins: Sendable, Hashable {
+    @frozen public struct RelatedOrigins: Hashable {
 
         public let origins: Set<String>
 
@@ -24,8 +24,7 @@ extension W3C.WebAuthn.RelatedOrigins {
     }
 
     public var json: [UInt8] {
-        var listed = origins.map { IETF.RFC.`8259`.Value.string($0) }
-        listed.sort { ($0.string ?? "") < ($1.string ?? "") }
+        let listed = origins.sorted().map { IETF.RFC.`8259`.Value.string($0) }
         return IETF.RFC.`8259`.Encode.encode(.object(IETF.RFC.`8259`.Object([("origins", .array(IETF.RFC.`8259`.Array(listed)))])))
     }
 }

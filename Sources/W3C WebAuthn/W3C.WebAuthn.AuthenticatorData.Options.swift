@@ -2,7 +2,7 @@ public import W3C
 
 extension W3C.WebAuthn.AuthenticatorData {
 
-    @frozen public struct Options: OptionSet, Sendable, Hashable {
+    @frozen public struct Options: OptionSet, Hashable {
 
         public let rawValue: UInt8
 

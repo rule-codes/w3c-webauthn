@@ -2,7 +2,7 @@ public import W3C
 
 extension W3C.WebAuthn {
 
-    @frozen public struct AttestationObject: Sendable, Hashable {
+    @frozen public struct AttestationObject: Hashable {
 
         public let format: String
 

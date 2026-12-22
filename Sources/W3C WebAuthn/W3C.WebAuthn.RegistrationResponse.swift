@@ -3,7 +3,7 @@ public import W3C
 
 extension W3C.WebAuthn {
 
-    @frozen public struct RegistrationResponse: Sendable, Hashable {
+    @frozen public struct RegistrationResponse: Hashable {
 
         public let id: [UInt8]
 

@@ -2,7 +2,7 @@ public import W3C
 
 extension W3C.WebAuthn {
 
-    @frozen public struct AttestedCredentialData: Sendable, Hashable {
+    @frozen public struct AttestedCredentialData: Hashable {
 
         public let aaguid: AAGUID
 

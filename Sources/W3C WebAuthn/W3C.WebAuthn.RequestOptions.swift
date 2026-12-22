@@ -3,7 +3,7 @@ public import W3C
 
 extension W3C.WebAuthn {
 
-    @frozen public struct RequestOptions: Sendable, Hashable {
+    @frozen public struct RequestOptions: Hashable {
 
         public let relyingParty: RelyingParty
 

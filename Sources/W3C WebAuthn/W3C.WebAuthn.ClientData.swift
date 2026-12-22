@@ -4,7 +4,7 @@ public import W3C
 
 extension W3C.WebAuthn {
 
-    @frozen public struct ClientData: Sendable, Hashable {
+    @frozen public struct ClientData: Hashable {
 
         public let json: [UInt8]
 

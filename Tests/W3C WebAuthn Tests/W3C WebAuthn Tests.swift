@@ -226,7 +226,7 @@ extension W3C.WebAuthn.Test.Unit {
 
     @Test(arguments: Wycheproof.tests)
     func `Wycheproof DER signatures verify as ES256`(_ test: Wycheproof.Test) throws {
-        let key = W3C.WebAuthn.PublicKey.es256(try NIST.FIPS.`186-5`.ECDSA.P256.PublicKey(x: hex(test.x), y: hex(test.y)))
+        let key = W3C.WebAuthn.PublicKey.es256(try NIST.FIPS.`186`.ECDSA.P256.PublicKey(x: hex(test.x), y: hex(test.y)))
         #expect(key.isValidSignature(hex(test.signature), for: hex(test.message)) == test.valid)
     }
 

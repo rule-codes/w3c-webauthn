@@ -29,19 +29,19 @@ let package = Package(
             branch: "main"
         ),
         .package(
-            url: "https://github.com/rule-codes/iso-8824",
+            url: "https://github.com/rule-codes/iso-8824-1",
             branch: "main"
         ),
         .package(
-            url: "https://github.com/rule-codes/iso-8825",
+            url: "https://github.com/rule-codes/iso-8825-1",
             branch: "main"
         ),
         .package(
-            url: "https://github.com/rule-codes/nist-fips-186-5",
+            url: "https://github.com/rule-codes/nist-fips-186",
             branch: "main"
         ),
         .package(
-            url: "https://github.com/rule-codes/nist-fips-180-4",
+            url: "https://github.com/rule-codes/nist-fips-180",
             branch: "main"
         ),
         .package(
@@ -61,10 +61,10 @@ let package = Package(
                 .product(name: "IETF RFC 9053", package: "ietf-rfc-9053"),
                 .product(name: "IETF RFC 8259", package: "ietf-rfc-8259"),
                 .product(name: "IETF RFC 4648", package: "ietf-rfc-4648"),
-                .product(name: "ISO 8824", package: "iso-8824"),
-                .product(name: "ISO 8825", package: "iso-8825"),
-                .product(name: "NIST FIPS 186-5", package: "nist-fips-186-5"),
-                .product(name: "NIST FIPS 180-4", package: "nist-fips-180-4"),
+                .product(name: "ISO 8824-1", package: "iso-8824-1"),
+                .product(name: "ISO 8825-1", package: "iso-8825-1"),
+                .product(name: "NIST FIPS 186", package: "nist-fips-186"),
+                .product(name: "NIST FIPS 180", package: "nist-fips-180"),
                 .product(name: "Byte", package: "byte"),
                 .product(name: "ASCII", package: "ascii"),
             ]

@@ -15,6 +15,7 @@ let package = Package(
         .library(name: "W3C WebAuthn", targets: ["W3C WebAuthn"])
     ],
     dependencies: [
+        .package(url: "https://github.com/rule-codes/product", branch: "main", traits: ["Macro"]),
         .package(url: "https://github.com/rule-codes/w3c", branch: "main"),
         .package(
             url: "https://github.com/rule-codes/ietf-rfc-9053",
@@ -67,6 +68,7 @@ let package = Package(
                 .product(name: "NIST FIPS 180", package: "nist-fips-180"),
                 .product(name: "Byte", package: "byte"),
                 .product(name: "ASCII", package: "ascii"),
+                .product(name: "Product Macro", package: "product"),
             ]
         ),
         .testTarget(

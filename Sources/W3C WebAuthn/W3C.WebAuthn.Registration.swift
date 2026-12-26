@@ -2,7 +2,7 @@ public import W3C
 
 extension W3C.WebAuthn {
 
-    @frozen public enum Registration {}
+    public enum Registration {}
 }
 
 extension W3C.WebAuthn.Registration {

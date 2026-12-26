@@ -2,7 +2,7 @@ public import W3C
 
 extension W3C.WebAuthn {
 
-    @frozen public enum Assertion {}
+    public enum Assertion {}
 }
 
 extension W3C.WebAuthn.Assertion {

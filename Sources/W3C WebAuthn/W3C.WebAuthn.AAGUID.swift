@@ -19,7 +19,9 @@ extension W3C.WebAuthn {
             bytes.reserveCapacity(16)
             var high: UInt8?
             for digit in text.utf8 where digit != UInt8(ascii: "-") {
-                guard let code = try? ASCII.Code(Byte(digit)), let value = ASCII.Hexadecimal.value(code) else { return nil }
+                let code: ASCII.Code
+                do { code = try ASCII.Code(Byte(digit)) } catch { return nil }
+                guard let value = ASCII.Hexadecimal.value(code) else { return nil }
                 if let first = high {
                     bytes.append(first << 4 | value)
                     high = nil

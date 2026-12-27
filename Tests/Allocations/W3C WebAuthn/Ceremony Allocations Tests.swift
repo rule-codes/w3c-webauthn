@@ -139,5 +139,66 @@
                 Benchmark.consume(W3C.WebAuthn.AAGUID(hex: "8446ccb9-ab1d-b374-750b-2367ff6f3a1f"))
             }
         }
+
+        static let creation: W3C.WebAuthn.CreationOptions? = {
+            do {
+                return try W3C.WebAuthn.CreationOptions(
+                    relyingParty: party,
+                    userID: [1, 2, 3],
+                    userName: "ada",
+                    userDisplayName: "Ada",
+                    challenge: registrationChallenge
+                )
+            } catch {
+                return nil
+            }
+        }()
+
+        static let request: W3C.WebAuthn.RequestOptions? = {
+            do {
+                return try W3C.WebAuthn.RequestOptions(relyingParty: party, challenge: authenticationChallenge)
+            } catch {
+                return nil
+            }
+        }()
+
+        @Test
+        func `W3C.WebAuthn.CreationOptions.init checks its limits without an allocation`() {
+            // swift-format-ignore
+            Self.record("W3C.WebAuthn.CreationOptions.init(relyingParty:userID:userName:userDisplayName:challenge:timeout:excludeCredentials:)", expected: 0) {
+                do {
+                    Benchmark.consume(
+                        try W3C.WebAuthn.CreationOptions(
+                            relyingParty: Self.party,
+                            userID: Self.authenticationChallenge,
+                            userName: "ada",
+                            userDisplayName: "Ada",
+                            challenge: Self.registrationChallenge
+                        )
+                    )
+                } catch {}
+            }
+        }
+
+        @Test
+        func `W3C.WebAuthn.CreationOptions.json encodes the options`() {
+            guard let creation = Self.creation else { return }
+            Self.record("W3C.WebAuthn.CreationOptions.json", expected: 0) { Benchmark.consume(creation.json) }
+        }
+
+        @Test
+        func `W3C.WebAuthn.RequestOptions.init checks its limits without an allocation`() {
+            Self.record("W3C.WebAuthn.RequestOptions.init(relyingParty:challenge:timeout:allowCredentials:)", expected: 0) {
+                do {
+                    Benchmark.consume(try W3C.WebAuthn.RequestOptions(relyingParty: Self.party, challenge: Self.authenticationChallenge))
+                } catch {}
+            }
+        }
+
+        @Test
+        func `W3C.WebAuthn.RequestOptions.json encodes the options`() {
+            guard let request = Self.request else { return }
+            Self.record("W3C.WebAuthn.RequestOptions.json", expected: 0) { Benchmark.consume(request.json) }
+        }
     }
 #endif

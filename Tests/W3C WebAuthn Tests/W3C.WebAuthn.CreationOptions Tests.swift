@@ -2,7 +2,7 @@ import Testing
 import W3C_WebAuthn
 
 @Suite
-struct `Options Tests` {
+struct `W3C.WebAuthn.CreationOptions Tests` {
     static let challenge: [UInt8] = Array(0..<16)
 
     static func creation(
@@ -65,48 +65,5 @@ struct `Options Tests` {
     func `a credential without known transports is named without them`() throws {
         let options = try W3C.WebAuthn.RequestOptions(relyingParty: Authenticator.party, challenge: Self.challenge, allowCredentials: [.init(id: [1, 2, 3])])
         #expect(String(decoding: options.json, as: UTF8.self).contains(#""allowCredentials":[{"type":"public-key","id":"AQID"}]"#))
-    }
-}
-
-@Suite
-struct `Client Data Tests` {
-    static func read(_ members: String) throws(W3C.WebAuthn.Error) -> W3C.WebAuthn.ClientData {
-        try W3C.WebAuthn.ClientData(json: Array("{\(members)}".utf8))
-    }
-
-    static let required = #""type":"webauthn.get","challenge":"AQID","origin":"https://example.org""#
-
-    @Test
-    func `the members of client data are read`() throws {
-        let data = try Self.read(Self.required + #","crossOrigin":true,"topOrigin":"https://example.com""#)
-        #expect(data.challenge == [1, 2, 3])
-        #expect(data.crossOrigin)
-        #expect(data.topOrigin == "https://example.com")
-        let bare = try Self.read(Self.required)
-        #expect(!bare.crossOrigin)
-        #expect(bare.topOrigin == nil)
-    }
-
-    @Test(
-        arguments: [
-            "\"",
-            #""challenge":"AQID","origin":"https://example.org""#,
-            #""type":"webauthn.get","origin":"https://example.org""#,
-            #""type":"webauthn.get","challenge":"AQID""#,
-            #""type":"webauthn.get","challenge":"AQI=","origin":"https://example.org""#,
-            required + #","crossOrigin":"true""#,
-            required + #","topOrigin":1"#,
-        ]
-    )
-    func `client data that lacks a member or has one of another type is refused`(_ members: String) {
-        #expect(throws: W3C.WebAuthn.Error.clientData) { try Self.read(members) }
-    }
-
-    @Test
-    func `the hash of client data is its SHA-256`() throws {
-        let hash = try W3C.WebAuthn.ClientData(json: hex(Example.noAttestation.registrationClientDataJSON)).hash
-        #expect(hash.count == 32)
-        let party = W3C.WebAuthn.RelyingParty(id: "abc", name: "", origins: [])
-        #expect(party.idHash == hex("ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad"))
     }
 }

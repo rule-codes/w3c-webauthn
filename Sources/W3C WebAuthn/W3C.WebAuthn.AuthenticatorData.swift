@@ -19,17 +19,18 @@ extension W3C.WebAuthn {
         public init(_ bytes: [UInt8]) throws(W3C.WebAuthn.Error) {
             guard bytes.count >= 37 else { throw .authenticatorData }
             let flags = Options(rawValue: bytes[32])
-            let relyingPartyIDHash = Array(bytes[0..<32])
+            let relyingPartyIDHash = Array(bytes.prefix(32))
             let count = UInt32(bytes[33]) << 24 | UInt32(bytes[34]) << 16 | UInt32(bytes[35]) << 8 | UInt32(bytes[36])
             var position = 37
 
             var attested: AttestedCredentialData? = nil
             if flags.contains(.attestedCredentialData) {
                 guard bytes.count >= 55 else { throw .authenticatorData }
-                let aaguid = AAGUID(uncheckedBytes: Array(bytes[37..<53]))
-                let start = 55 + (Int(bytes[53]) << 8 | Int(bytes[54]))
-                guard bytes.count >= start else { throw .authenticatorData }
-                let credentialID = Array(bytes[55..<start])
+                let aaguid = AAGUID(uncheckedBytes: Array(bytes.dropFirst(37).prefix(16)))
+                let length = Int(UInt16(bytes[53]) << 8 | UInt16(bytes[54]))
+                let credentialID = Array(bytes.dropFirst(55).prefix(length))
+                guard credentialID.count == length else { throw .authenticatorData }
+                let start = 55 + length
                 var decoder = IETF.RFC.`8949`.Decoder(bytes, position: Ordinal(UInt(bitPattern: start)))
                 let key: IETF.RFC.`9052`.Key
                 do {
@@ -37,7 +38,7 @@ extension W3C.WebAuthn {
                 } catch {
                     throw .authenticatorData
                 }
-                position = Int(bitPattern: decoder.position)
+                position = Int(clamping: decoder.position.rawValue)
                 attested = AttestedCredentialData(
                     aaguid: aaguid,
                     credentialID: credentialID,

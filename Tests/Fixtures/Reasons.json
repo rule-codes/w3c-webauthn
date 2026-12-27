@@ -1,0 +1,9 @@
+[
+  {
+    "place": "Sources/W3C WebAuthn/W3C.WebAuthn.AuthenticatorData.swift W3C.WebAuthn.AuthenticatorData.init comparison",
+    "digest": "d1bb1883d53d6471",
+    "claim": "unnoticeable",
+    "reason": "With exactly 55 bytes no byte is left for the public key: the credential ID is cut short, or decoder.decode() finds no item at the end of the bytes. Both throw .authenticatorData, the error this guard throws, so the result is the same with > as with >=.",
+    "writer": 10123
+  }
+]

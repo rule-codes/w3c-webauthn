@@ -15,7 +15,7 @@ extension W3C.WebAuthn {
 
         public let challenge: [UInt8]
 
-        public let timeout: Int
+        public let timeout: UInt32
 
         public let excludeCredentials: [CredentialDescriptor]
 
@@ -27,15 +27,16 @@ extension W3C.WebAuthn {
             challenge: [UInt8],
             timeout: Duration = .seconds(300),
             excludeCredentials: [CredentialDescriptor] = []
-        ) {
-            precondition((1...64).contains(userID.count), "a user handle is 1 to 64 bytes")
-            precondition(challenge.count >= 16, "a challenge is at least 16 bytes")
+        ) throws(Error) {
+            guard (1...64).contains(userID.count) else { throw .userID }
+            guard challenge.count >= 16 else { throw .challenge }
+            guard let timeout = W3C.WebAuthn.milliseconds(timeout) else { throw .timeout }
             self.relyingParty = relyingParty
             self.userID = userID
             self.userName = userName
             self.userDisplayName = userDisplayName
             self.challenge = challenge
-            self.timeout = W3C.WebAuthn.milliseconds(timeout)
+            self.timeout = timeout
             self.excludeCredentials = excludeCredentials
         }
     }
@@ -66,7 +67,7 @@ extension W3C.WebAuthn.CreationOptions {
             ("user", .object(IETF.RFC.`8259`.Object(user))),
             ("challenge", .string(W3C.WebAuthn.Base64URL.encode(challenge))),
             ("pubKeyCredParams", .array(IETF.RFC.`8259`.Array(parameters))),
-            ("timeout", .number(IETF.RFC.`8259`.Number(timeout))),
+            ("timeout", .number(IETF.RFC.`8259`.Number(Int64(timeout)))),
             ("excludeCredentials", .array(IETF.RFC.`8259`.Array(excludeCredentials.map(\.json)))),
             ("authenticatorSelection", .object(IETF.RFC.`8259`.Object(selection))),
             ("attestation", .string("none")),

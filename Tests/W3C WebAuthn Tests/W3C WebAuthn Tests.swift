@@ -231,9 +231,9 @@ extension W3C.WebAuthn.Test.Unit {
     }
 
     @Test
-    func `creation options are written as the browser's JSON form`() {
+    func `creation options are written as the browser's JSON form`() throws {
         let relyingParty = W3C.WebAuthn.RelyingParty(id: "example.org", name: "Example", origins: ["https://example.org"])
-        let options = W3C.WebAuthn.CreationOptions(
+        let options = try W3C.WebAuthn.CreationOptions(
             relyingParty: relyingParty,
             userID: [1, 2, 3],
             userName: "ada@example.org",
@@ -251,9 +251,9 @@ extension W3C.WebAuthn.Test.Unit {
     }
 
     @Test
-    func `request options are written as the browser's JSON form`() {
+    func `request options are written as the browser's JSON form`() throws {
         let relyingParty = W3C.WebAuthn.RelyingParty(id: "example.org", name: "Example", origins: ["https://example.org"])
-        let options = W3C.WebAuthn.RequestOptions(relyingParty: relyingParty, challenge: Array(0..<16))
+        let options = try W3C.WebAuthn.RequestOptions(relyingParty: relyingParty, challenge: Array(0..<16))
         let expected =
             #"{"challenge":"AAECAwQFBgcICQoLDA0ODw","timeout":300000,"rpId":"example.org","#
             + #""allowCredentials":[],"userVerification":"required"}"#
@@ -261,9 +261,9 @@ extension W3C.WebAuthn.Test.Unit {
     }
 
     @Test
-    func `request options name each credential they allow`() {
+    func `request options name each credential they allow`() throws {
         let relyingParty = W3C.WebAuthn.RelyingParty(id: "example.org", name: "Example", origins: ["https://example.org"])
-        let options = W3C.WebAuthn.RequestOptions(
+        let options = try W3C.WebAuthn.RequestOptions(
             relyingParty: relyingParty,
             challenge: Array(0..<16),
             allowCredentials: [W3C.WebAuthn.CredentialDescriptor(id: [1, 2, 3], transports: [.internal])]
@@ -282,6 +282,11 @@ struct `AAGUID Tests` {
         #expect(aaguid == W3C.WebAuthn.AAGUID(hex: "fbfc3007154e4ecc8c0b6e020557d7bd"))
         #expect(W3C.WebAuthn.AAGUID(hex: "fbfc3007") == nil)
         #expect(W3C.WebAuthn.AAGUID(hex: "zz" + String(repeating: "0", count: 30)) == nil)
+        #expect(W3C.WebAuthn.AAGUID(hex: "é" + String(repeating: "0", count: 30)) == nil)
+        #expect(W3C.WebAuthn.AAGUID(hex: "0123456789abcdefABCDEF0123456789")?.hex == "0123456789abcdefabcdef0123456789")
+        for digit in ["/", ":", "@", "G", "`", "g"] {
+            #expect(W3C.WebAuthn.AAGUID(hex: digit + String(repeating: "0", count: 31)) == nil)
+        }
         #expect(W3C.WebAuthn.AAGUID(bytes: [1, 2, 3]) == nil)
         #expect(W3C.WebAuthn.AAGUID.zero.isZero)
         #expect(aaguid?.isZero == false)

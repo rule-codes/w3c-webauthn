@@ -76,4 +76,38 @@ struct `Response Tests` {
             try W3C.WebAuthn.AuthenticationResponse(["id": .string(id), "type": "public-key"])
         }
     }
+
+    @Test
+    func `an assertion's user handle is read, and one of another type or encoding is refused`() throws {
+        func read(_ handle: IETF.RFC.`8259`.Value) throws(W3C.WebAuthn.Error) -> W3C.WebAuthn.AuthenticationResponse {
+            let body: IETF.RFC.`8259`.Value = ["clientDataJSON": "AQ", "authenticatorData": "Ag", "signature": "Aw", "userHandle": handle]
+            return try W3C.WebAuthn.AuthenticationResponse(["rawId": "AQID", "type": "public-key", "response": body])
+        }
+        let response = try read("BAUG")
+        #expect(response.id == [1, 2, 3])
+        #expect(response.clientDataJSON == [1])
+        #expect(response.authenticatorData == [2])
+        #expect(response.signature == [3])
+        #expect(response.userHandle == [4, 5, 6])
+        for wrong: IETF.RFC.`8259`.Value in ["BAUG=", "%", true] {
+            #expect(throws: W3C.WebAuthn.Error.response) { try read(wrong) }
+        }
+    }
+
+    @Test
+    func `a response is that of a public key credential`() throws {
+        let assertion: IETF.RFC.`8259`.Value = ["clientDataJSON": "AQ", "authenticatorData": "Ag", "signature": "Aw"]
+        #expect(throws: Never.self) { try W3C.WebAuthn.AuthenticationResponse(["rawId": "AQ", "type": "public-key", "response": assertion]) }
+        #expect(throws: W3C.WebAuthn.Error.response) {
+            try W3C.WebAuthn.AuthenticationResponse(["rawId": "AQ", "type": "password", "response": assertion])
+        }
+        let attestation: IETF.RFC.`8259`.Value = ["clientDataJSON": "AQ", "attestationObject": "Ag", "transports": ["usb", 1, "nfc"]]
+        #expect(throws: W3C.WebAuthn.Error.response) {
+            try W3C.WebAuthn.RegistrationResponse(["rawId": "AQ", "type": "password", "response": attestation])
+        }
+        #expect(throws: W3C.WebAuthn.Error.response) {
+            try W3C.WebAuthn.RegistrationResponse(["rawId": "AQ", "type": "public-key", "response": ["clientDataJSON": "AQ"]])
+        }
+        #expect(try W3C.WebAuthn.RegistrationResponse(["rawId": "AQ", "type": "public-key", "response": attestation]).transports == [.usb, .nfc])
+    }
 }

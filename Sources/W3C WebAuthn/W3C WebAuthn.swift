@@ -6,9 +6,9 @@ extension W3C {
 
 extension W3C.WebAuthn {
 
-    static func milliseconds(_ duration: Duration) -> Int {
-        precondition(duration >= .zero, "a timeout is not negative")
+    static func milliseconds(_ duration: Duration) -> UInt32? {
+        guard duration >= .zero, duration <= .milliseconds(UInt32.max) else { return nil }
         let (seconds, attoseconds) = duration.components
-        return Int(seconds) * 1_000 + Int(attoseconds / 1_000_000_000_000_000)
+        return UInt32(truncatingIfNeeded: seconds &* 1_000 &+ attoseconds / 1_000_000_000_000_000)
     }
 }

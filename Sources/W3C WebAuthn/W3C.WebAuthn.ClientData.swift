@@ -65,7 +65,7 @@ extension W3C.WebAuthn.ClientData {
         relyingParty: W3C.WebAuthn.RelyingParty
     ) throws(W3C.WebAuthn.Error) {
         guard type == expectedType else { throw .type(type) }
-        guard W3C.WebAuthn.constantTimeEqual(challenge, expectedChallenge) else { throw .challenge }
+        guard challenge.matches(secret: expectedChallenge) else { throw .challenge }
         guard relyingParty.origins.contains(origin) else { throw .origin(origin) }
         if crossOrigin || topOrigin != nil {
             guard relyingParty.allowsCrossOrigin else { throw .crossOrigin }
@@ -73,17 +73,5 @@ extension W3C.WebAuthn.ClientData {
                 guard relyingParty.topOrigins.contains(topOrigin) else { throw .crossOrigin }
             }
         }
-    }
-}
-
-extension W3C.WebAuthn {
-
-    static func constantTimeEqual(_ a: [UInt8], _ b: [UInt8]) -> Bool {
-        guard a.count == b.count else { return false }
-        var difference: UInt8 = 0
-        for index in a.indices {
-            difference |= a[index] ^ b[index]
-        }
-        return difference == 0
     }
 }

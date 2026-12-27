@@ -1,3 +1,4 @@
+internal import Byte
 public import W3C
 
 extension W3C.WebAuthn {
@@ -76,7 +77,7 @@ extension W3C.WebAuthn {
 extension W3C.WebAuthn.AuthenticatorData {
 
     func verify(relyingParty: W3C.WebAuthn.RelyingParty) throws(W3C.WebAuthn.Error) {
-        guard W3C.WebAuthn.constantTimeEqual(relyingPartyIDHash, relyingParty.idHash) else { throw .relyingPartyID }
+        guard relyingPartyIDHash.matches(secret: relyingParty.idHash) else { throw .relyingPartyID }
         guard flags.contains(.userPresent) else { throw .userPresence }
         if relyingParty.userVerification == .required {
             guard flags.contains(.userVerified) else { throw .userVerification }

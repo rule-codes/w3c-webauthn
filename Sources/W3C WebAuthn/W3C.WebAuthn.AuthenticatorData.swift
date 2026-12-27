@@ -38,13 +38,14 @@ extension W3C.WebAuthn {
                 } catch {
                     throw .authenticatorData
                 }
-                position = Int(clamping: decoder.position.rawValue)
+                let end = max(0, Int(bitPattern: decoder.position))
                 attested = AttestedCredentialData(
                     aaguid: aaguid,
                     credentialID: credentialID,
                     publicKey: key,
-                    publicKeyBytes: Array(bytes.prefix(position).dropFirst(start))
+                    publicKeyBytes: Array(bytes.prefix(end).dropFirst(start))
                 )
+                position = end
             }
 
             var extensions: IETF.RFC.`8949`.Value? = nil

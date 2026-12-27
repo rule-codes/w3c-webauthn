@@ -183,7 +183,7 @@
         @Test
         func `W3C.WebAuthn.CreationOptions.json encodes the options`() {
             guard let creation = Self.creation else { return }
-            Self.record("W3C.WebAuthn.CreationOptions.json", expected: 0) { Benchmark.consume(creation.json) }
+            Self.record("W3C.WebAuthn.CreationOptions.json", expected: 14) { Benchmark.consume(creation.json) }
         }
 
         @Test
@@ -198,7 +198,7 @@
         @Test
         func `W3C.WebAuthn.RequestOptions.json encodes the options`() {
             guard let request = Self.request else { return }
-            Self.record("W3C.WebAuthn.RequestOptions.json", expected: 0) { Benchmark.consume(request.json) }
+            Self.record("W3C.WebAuthn.RequestOptions.json", expected: 6) { Benchmark.consume(request.json) }
         }
     }
 #endif

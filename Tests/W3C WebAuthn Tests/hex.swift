@@ -1,3 +1,9 @@
+import Byte
+
+func hex(_ string: String) -> [Byte] {
+    [Byte](bitPatterns: hex(string) as [UInt8])
+}
+
 func hex(_ string: String) -> [UInt8] {
     let digits = Array(string.utf8)
     precondition(digits.count.isMultiple(of: 2))

@@ -1,3 +1,4 @@
+import Byte
 import Testing
 import W3C_WebAuthn
 
@@ -12,7 +13,7 @@ struct `W3C.WebAuthn.ClientData Tests` {
     @Test
     func `the members of client data are read`() throws {
         let data = try Self.read(Self.required + #","crossOrigin":true,"topOrigin":"https://example.com""#)
-        #expect(data.challenge == [1, 2, 3])
+        #expect(data.challenge == [Byte](bitPatterns: [1, 2, 3]))
         #expect(data.crossOrigin)
         #expect(data.topOrigin == "https://example.com")
         let bare = try Self.read(Self.required)

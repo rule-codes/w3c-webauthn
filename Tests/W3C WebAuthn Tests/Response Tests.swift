@@ -1,3 +1,4 @@
+import Byte
 import IETF_RFC_8259
 import Testing
 import W3C_WebAuthn
@@ -87,7 +88,7 @@ struct `Response Tests` {
         #expect(response.id == [1, 2, 3])
         #expect(response.clientDataJSON == [1])
         #expect(response.authenticatorData == [2])
-        #expect(response.signature == [3])
+        #expect(response.signature == [Byte](bitPatterns: [3]))
         #expect(response.userHandle == [4, 5, 6])
         for wrong: IETF.RFC.`8259`.Value in ["BAUG=", "%", true] {
             #expect(throws: W3C.WebAuthn.Error.response) { try read(wrong) }

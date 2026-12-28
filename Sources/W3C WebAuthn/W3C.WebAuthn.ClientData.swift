@@ -1,4 +1,4 @@
-internal import Byte
+public import Byte
 internal import IETF_RFC_8259
 public import W3C
 
@@ -10,7 +10,7 @@ extension W3C.WebAuthn {
 
         public let type: String
 
-        public let challenge: [UInt8]
+        public let challenge: [Byte]
 
         public let origin: String
 
@@ -54,14 +54,14 @@ extension W3C.WebAuthn {
 
 extension W3C.WebAuthn.ClientData {
 
-    public var hash: [UInt8] { W3C.WebAuthn.sha256(json.span.bytes) }
+    public var hash: [Byte] { W3C.WebAuthn.sha256(json.span.bytes) }
 }
 
 extension W3C.WebAuthn.ClientData {
 
     func verify(
         type expectedType: String,
-        challenge expectedChallenge: [UInt8],
+        challenge expectedChallenge: [Byte],
         relyingParty: W3C.WebAuthn.RelyingParty
     ) throws(W3C.WebAuthn.Error) {
         guard type == expectedType else { throw .type(type) }

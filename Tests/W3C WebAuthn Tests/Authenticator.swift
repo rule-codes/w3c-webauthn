@@ -1,8 +1,9 @@
+import Byte
 import IETF_RFC_8259
 import W3C_WebAuthn
 
 struct Authenticator {
-    static let challenge: [UInt8] = Array(100..<116)
+    static let challenge = [Byte](bitPatterns: 100..<116)
 
     static let party = W3C.WebAuthn.RelyingParty(
         id: "example.org",
@@ -26,7 +27,7 @@ extension Authenticator {
     }
 
     func clientData(_ type: String, _ members: String = "") -> [UInt8] {
-        let challenge = `Response Tests`.base64URL(Self.challenge)
+        let challenge = `Response Tests`.base64URL([UInt8](bitPatterns: Self.challenge))
         return Array(#"{"type":"\#(type)","challenge":"\#(challenge)","origin":"https://example.org"\#(members)}"#.utf8)
     }
 
@@ -36,7 +37,7 @@ extension Authenticator {
         attested: IETF.RFC.`8949`.Value? = nil,
         extensions: [UInt8] = []
     ) -> [UInt8] {
-        var bytes = Self.party.idHash + [flags.rawValue] + count
+        var bytes = [UInt8](bitPatterns: Self.party.idHash) + [flags.rawValue] + count
         if let attested {
             bytes += [UInt8](repeating: 9, count: 16) + [UInt8(id.count >> 8), UInt8(id.count & 0xff)] + id
             bytes += IETF.RFC.`8949`.encode(attested)
@@ -44,10 +45,10 @@ extension Authenticator {
         return bytes + extensions
     }
 
-    func signature(_ data: [UInt8], _ clientData: [UInt8]) throws -> [UInt8] {
-        let signature = key.signature(for: data + (try W3C.WebAuthn.ClientData(json: clientData)).hash)
+    func signature(_ data: [UInt8], _ clientData: [UInt8]) throws -> [Byte] {
+        let signature = key.signature(for: data + [UInt8](bitPatterns: try W3C.WebAuthn.ClientData(json: clientData).hash))
         let body = Self.integer(signature.r) + Self.integer(signature.s)
-        return [0x30, UInt8(body.count)] + body
+        return [Byte](bitPatterns: [0x30, UInt8(body.count)] + body)
     }
 
     static func integer(_ magnitude: [UInt8]) -> [UInt8] {

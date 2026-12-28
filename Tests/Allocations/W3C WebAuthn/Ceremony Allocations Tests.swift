@@ -1,5 +1,6 @@
 #if (os(macOS) || os(Linux)) && !DEBUG
     import Benchmark
+    import Byte
     import Testing
     import W3C_WebAuthn
 
@@ -21,7 +22,7 @@
             topOrigins: ["https://example.com"]
         )
 
-        static let registrationChallenge = bytes("00c30fb78531c464d2b6771dab8d7b603c01162f2fa486bea70f283ae556e130")
+        static let registrationChallenge = [Byte](bitPatterns: bytes("00c30fb78531c464d2b6771dab8d7b603c01162f2fa486bea70f283ae556e130"))
 
         static let registrationClientData = bytes(
             "7b2274797065223a22776562617574686e2e637265617465222c226368616c6c656e6765223a22414d4d507434557878475453746e6364713431375944774246"
@@ -42,7 +43,9 @@
                 + "c68ed73290af2e2664796b9220"
         )
 
-        static let authenticationChallenge = bytes("39c0e7521417ba54d43e8dc95174f423dee9bf3cd804ff6d65c857c9abf4d408")
+        static let publicKeyBytes = [Byte](bitPatterns: key)
+
+        static let authenticationChallenge = [Byte](bitPatterns: bytes("39c0e7521417ba54d43e8dc95174f423dee9bf3cd804ff6d65c857c9abf4d408"))
 
         static let authenticationClientData = bytes(
             "7b2274797065223a22776562617574686e2e676574222c226368616c6c656e6765223a224f63446e55685158756c5455506f334a5558543049393770767a7a59"
@@ -52,8 +55,10 @@
 
         static let authenticatorData = bytes("bfabc37432958b063360d3ad6461c9c4735ae7f8edd46592a5e0f01452b2e4b51900000000")
 
-        static let signature = bytes(
-            "3046022100f50a4e2e4409249c4a853ba361282f09841df4dd4547a13a87780218deffcd380221008480ac0f0b93538174f575bf11a1dd5d78c6e486013f937295ea13653e331e87"
+        static let signature = [Byte](
+            bitPatterns: bytes(
+                "3046022100f50a4e2e4409249c4a853ba361282f09841df4dd4547a13a87780218deffcd380221008480ac0f0b93538174f575bf11a1dd5d78c6e486013f937295ea13653e331e87"
+            )
         )
 
         static let credential: W3C.WebAuthn.Credential? = {
@@ -85,8 +90,8 @@
 
         @Test
         func `W3C.WebAuthn.PublicKey.init(cose:algorithms:) decodes the COSE key`() {
-            Self.record("W3C.WebAuthn.PublicKey.init(cose:algorithms:)", expected: 6) {
-                do { Benchmark.consume(try W3C.WebAuthn.PublicKey(cose: Self.key, algorithms: Self.party.algorithms)) } catch {}
+            Self.record("W3C.WebAuthn.PublicKey.init(cose:algorithms:)", expected: 7) {
+                do { Benchmark.consume(try W3C.WebAuthn.PublicKey(cose: Self.publicKeyBytes, algorithms: Self.party.algorithms)) } catch {}
             }
         }
 
@@ -170,7 +175,7 @@
                     Benchmark.consume(
                         try W3C.WebAuthn.CreationOptions(
                             relyingParty: Self.party,
-                            userID: Self.authenticationChallenge,
+                            userID: Self.authenticatorData,
                             userName: "ada",
                             userDisplayName: "Ada",
                             challenge: Self.registrationChallenge
@@ -203,7 +208,7 @@
 
         static let publicKey: W3C.WebAuthn.PublicKey? = {
             do {
-                return try W3C.WebAuthn.PublicKey(cose: key)
+                return try W3C.WebAuthn.PublicKey(cose: publicKeyBytes)
             } catch {
                 return nil
             }
@@ -242,9 +247,9 @@
         @Test
         func `W3C.WebAuthn.PublicKey.isValidSignature(_:for:) checks a signature`() throws {
             let publicKey = try #require(Self.publicKey)
-            let message = Self.authenticatorData + (try #require(Self.parsedClientData)).hash
+            let message = [Byte](bitPatterns: Self.authenticatorData) + (try #require(Self.parsedClientData)).hash
             #expect(publicKey.isValidSignature(Self.signature, for: message))
-            Self.record("W3C.WebAuthn.PublicKey.isValidSignature(_:for:)", expected: 6) {
+            Self.record("W3C.WebAuthn.PublicKey.isValidSignature(_:for:)", expected: 8) {
                 Benchmark.consume(publicKey.isValidSignature(Self.signature, for: message))
             }
         }

@@ -1,3 +1,4 @@
+public import Byte
 public import W3C
 
 extension W3C.WebAuthn {
@@ -10,6 +11,6 @@ extension W3C.WebAuthn {
 
         public let publicKey: IETF.RFC.`9052`.Key
 
-        public let publicKeyBytes: [UInt8]
+        public let publicKeyBytes: [Byte]
     }
 }

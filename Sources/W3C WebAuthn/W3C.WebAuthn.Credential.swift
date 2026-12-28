@@ -1,3 +1,4 @@
+public import Byte
 import Product_Macro
 public import W3C
 
@@ -8,7 +9,7 @@ extension W3C.WebAuthn {
 
         public let id: [UInt8]
 
-        public let publicKey: [UInt8]
+        public let publicKey: [Byte]
 
         public var signCount: UInt32
 

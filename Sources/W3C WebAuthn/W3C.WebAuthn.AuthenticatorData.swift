@@ -1,4 +1,4 @@
-internal import Byte
+public import Byte
 public import W3C
 
 extension W3C.WebAuthn {
@@ -7,7 +7,7 @@ extension W3C.WebAuthn {
 
         public let bytes: [UInt8]
 
-        public let relyingPartyIDHash: [UInt8]
+        public let relyingPartyIDHash: [Byte]
 
         public let flags: Options
 
@@ -20,7 +20,7 @@ extension W3C.WebAuthn {
         public init(_ bytes: [UInt8]) throws(W3C.WebAuthn.Error) {
             guard bytes.count >= 37 else { throw .authenticatorData }
             let flags = Options(rawValue: bytes[32])
-            let relyingPartyIDHash = Array(bytes.prefix(32))
+            let relyingPartyIDHash = [Byte](bitPatterns: bytes.prefix(32))
             let count = UInt32(bytes[33]) << 24 | UInt32(bytes[34]) << 16 | UInt32(bytes[35]) << 8 | UInt32(bytes[36])
             var position = 37
 
@@ -44,7 +44,7 @@ extension W3C.WebAuthn {
                     aaguid: aaguid,
                     credentialID: credentialID,
                     publicKey: key,
-                    publicKeyBytes: Array(bytes.prefix(end).dropFirst(start))
+                    publicKeyBytes: [Byte](bitPatterns: bytes.prefix(end).dropFirst(start))
                 )
                 position = end
             }

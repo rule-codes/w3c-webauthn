@@ -1,3 +1,4 @@
+public import Byte
 internal import IETF_RFC_8259
 public import W3C
 
@@ -13,7 +14,7 @@ extension W3C.WebAuthn {
 
         public let userDisplayName: String
 
-        public let challenge: [UInt8]
+        public let challenge: [Byte]
 
         public let timeout: UInt32
 
@@ -24,7 +25,7 @@ extension W3C.WebAuthn {
             userID: [UInt8],
             userName: String,
             userDisplayName: String,
-            challenge: [UInt8],
+            challenge: [Byte],
             timeout: Duration = .seconds(300),
             excludeCredentials: [CredentialDescriptor] = []
         ) throws(Error) {
@@ -53,7 +54,7 @@ extension W3C.WebAuthn.CreationOptions {
         }
         let rp: Members = [("id", .string(relyingParty.id)), ("name", .string(relyingParty.name))]
         let user: Members = [
-            ("id", .string(W3C.WebAuthn.Base64URL.encode(userID))),
+            ("id", .string(W3C.WebAuthn.Base64URL.encode([Byte](bitPatterns: userID)))),
             ("name", .string(userName)),
             ("displayName", .string(userDisplayName)),
         ]

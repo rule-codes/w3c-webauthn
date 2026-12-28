@@ -1,3 +1,4 @@
+import Byte
 import Testing
 import W3C_WebAuthn
 
@@ -15,7 +16,7 @@ struct `W3C.WebAuthn.AuthenticatorData Tests` {
             )
         )
         #expect(read.extensions == map)
-        #expect(read.attestedCredentialData?.publicKeyBytes == IETF.RFC.`8949`.encode(authenticator.publicKey))
+        #expect(read.attestedCredentialData?.publicKeyBytes == [Byte](bitPatterns: IETF.RFC.`8949`.encode(authenticator.publicKey)))
         #expect(read.relyingPartyIDHash == Authenticator.party.idHash)
         let alone = try W3C.WebAuthn.AuthenticatorData(authenticator.data(.extensionData, extensions: [0xa0]))
         #expect(alone.extensions == .map([]))
@@ -44,7 +45,7 @@ struct `W3C.WebAuthn.AuthenticatorData Tests` {
         long.id = [UInt8](repeating: 5, count: 0xffff)
         let data = try W3C.WebAuthn.AuthenticatorData(long.data(.attestedCredentialData, attested: long.publicKey))
         #expect(data.attestedCredentialData?.credentialID == long.id)
-        #expect(data.attestedCredentialData?.publicKeyBytes == IETF.RFC.`8949`.encode(long.publicKey))
+        #expect(data.attestedCredentialData?.publicKeyBytes == [Byte](bitPatterns: IETF.RFC.`8949`.encode(long.publicKey)))
     }
 
     @Test

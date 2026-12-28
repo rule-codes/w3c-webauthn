@@ -1,13 +1,14 @@
+import Byte
 import Testing
 import W3C_WebAuthn
 
 @Suite
 struct `W3C.WebAuthn.CreationOptions Tests` {
-    static let challenge: [UInt8] = Array(0..<16)
+    static let challenge = [Byte](bitPatterns: 0..<16)
 
     static func creation(
         userID: [UInt8] = [1],
-        challenge: [UInt8] = challenge,
+        challenge: [Byte] = challenge,
         timeout: Duration = .seconds(300)
     ) throws(W3C.WebAuthn.CreationOptions.Error) -> W3C.WebAuthn.CreationOptions {
         try W3C.WebAuthn.CreationOptions(

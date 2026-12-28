@@ -1,3 +1,4 @@
+public import Byte
 internal import ISO_8824_1
 internal import ISO_8825_1
 public import W3C
@@ -37,10 +38,10 @@ extension W3C.WebAuthn.PublicKey {
         }
     }
 
-    public init(cose bytes: [UInt8], algorithms: [IETF.RFC.`9053`.Algorithm] = [.es256]) throws(W3C.WebAuthn.Error) {
+    public init(cose bytes: [Byte], algorithms: [IETF.RFC.`9053`.Algorithm] = [.es256]) throws(W3C.WebAuthn.Error) {
         let key: IETF.RFC.`9052`.Key
         do {
-            key = try IETF.RFC.`9052`.Key(decoding: bytes)
+            key = try IETF.RFC.`9052`.Key(decoding: [UInt8](bitPatterns: bytes))
         } catch {
             throw .publicKey
         }
@@ -53,17 +54,17 @@ extension W3C.WebAuthn.PublicKey {
         }
     }
 
-    public func isValidSignature(_ signature: [UInt8], for message: [UInt8]) -> Bool {
+    public func isValidSignature(_ signature: [Byte], for message: [Byte]) -> Bool {
         switch self {
         case .es256(let key):
             guard let decoded = Self.ecdsaSignature(der: signature) else { return false }
-            return key.isValidSignature(decoded, for: message)
+            return key.isValidSignature(decoded, for: [UInt8](bitPatterns: message))
         }
     }
 
-    static func ecdsaSignature(der bytes: [UInt8]) -> NIST.FIPS.`186`.ECDSA.P256.Signature? {
+    static func ecdsaSignature(der bytes: [Byte]) -> NIST.FIPS.`186`.ECDSA.P256.Signature? {
         do {
-            let node = try ISO.`8825`.`1`.DER.parse(bytes)
+            let node = try ISO.`8825`.`1`.DER.parse([UInt8](bitPatterns: bytes))
             let (r, s) = try ISO.`8825`.`1`.DER.sequence(node, identifier: .sequence) {
                 (nodes: inout ISO.`8825`.`1`.Node.Collection.Iterator) throws(ISO.`8824`.`1`.Error) -> (ArraySlice<UInt8>, ArraySlice<UInt8>) in
                 let r = try ArraySlice<UInt8>(derEncoded: &nodes)

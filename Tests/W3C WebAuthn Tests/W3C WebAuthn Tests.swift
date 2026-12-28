@@ -1,3 +1,4 @@
+import Byte
 import Testing
 import W3C_WebAuthn
 
@@ -33,7 +34,7 @@ extension W3C.WebAuthn.Test {
         _ vector: Example.Vector,
         credential: W3C.WebAuthn.Credential,
         relyingParty: W3C.WebAuthn.RelyingParty = examples,
-        signature: [UInt8]? = nil
+        signature: [Byte]? = nil
     ) throws(W3C.WebAuthn.Error) -> W3C.WebAuthn.Credential {
         try W3C.WebAuthn.Assertion.verify(
             clientDataJSON: hex(vector.authenticationClientDataJSON),
@@ -166,8 +167,9 @@ extension W3C.WebAuthn.Test.Unit {
     func `a signature that does not verify is refused`() throws {
         let vector = Example.noAttestation
         let credential = try W3C.WebAuthn.Test.register(vector)
-        var signature = hex(vector.signature)
-        signature[signature.endIndex - 1] ^= 0x01
+        var signature: [Byte] = hex(vector.signature)
+        let last = signature.removeLast()
+        signature.append(Byte(bitPattern: last.bitPattern ^ 0x01))
         #expect(throws: W3C.WebAuthn.Error.signature) {
             try W3C.WebAuthn.Test.authenticate(vector, credential: credential, signature: signature)
         }
@@ -218,7 +220,7 @@ extension W3C.WebAuthn.Test.Unit {
 
     @Test
     func `authenticator data with bytes after it, or too short, is refused`() throws {
-        let data = hex(Example.noAttestation.authenticatorData)
+        let data: [UInt8] = hex(Example.noAttestation.authenticatorData)
         #expect(throws: Never.self) { try W3C.WebAuthn.AuthenticatorData(data) }
         #expect(throws: W3C.WebAuthn.Error.authenticatorData) { try W3C.WebAuthn.AuthenticatorData(data + [0]) }
         #expect(throws: W3C.WebAuthn.Error.authenticatorData) { try W3C.WebAuthn.AuthenticatorData(Array(data.dropLast())) }
@@ -238,7 +240,7 @@ extension W3C.WebAuthn.Test.Unit {
             userID: [1, 2, 3],
             userName: "ada@example.org",
             userDisplayName: "Ada",
-            challenge: Array(0..<16),
+            challenge: [Byte](bitPatterns: 0..<16),
             excludeCredentials: [.init(id: [1, 2, 3], transports: [.internal, .hybrid])]
         )
         let expected =
@@ -253,7 +255,7 @@ extension W3C.WebAuthn.Test.Unit {
     @Test
     func `request options are written as the browser's JSON form`() throws {
         let relyingParty = W3C.WebAuthn.RelyingParty(id: "example.org", name: "Example", origins: ["https://example.org"])
-        let options = try W3C.WebAuthn.RequestOptions(relyingParty: relyingParty, challenge: Array(0..<16))
+        let options = try W3C.WebAuthn.RequestOptions(relyingParty: relyingParty, challenge: [Byte](bitPatterns: 0..<16))
         let expected =
             #"{"challenge":"AAECAwQFBgcICQoLDA0ODw","timeout":300000,"rpId":"example.org","#
             + #""allowCredentials":[],"userVerification":"required"}"#
@@ -265,7 +267,7 @@ extension W3C.WebAuthn.Test.Unit {
         let relyingParty = W3C.WebAuthn.RelyingParty(id: "example.org", name: "Example", origins: ["https://example.org"])
         let options = try W3C.WebAuthn.RequestOptions(
             relyingParty: relyingParty,
-            challenge: Array(0..<16),
+            challenge: [Byte](bitPatterns: 0..<16),
             allowCredentials: [W3C.WebAuthn.CredentialDescriptor(id: [1, 2, 3], transports: [.internal])]
         )
         let expected = #""allowCredentials":[{"type":"public-key","id":"AQID","transports":["internal"]}]"#

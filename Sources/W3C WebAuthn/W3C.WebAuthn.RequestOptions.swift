@@ -1,3 +1,4 @@
+public import Byte
 internal import IETF_RFC_8259
 public import W3C
 
@@ -7,7 +8,7 @@ extension W3C.WebAuthn {
 
         public let relyingParty: RelyingParty
 
-        public let challenge: [UInt8]
+        public let challenge: [Byte]
 
         public let timeout: UInt32
 
@@ -15,7 +16,7 @@ extension W3C.WebAuthn {
 
         public init(
             relyingParty: RelyingParty,
-            challenge: [UInt8],
+            challenge: [Byte],
             timeout: Duration = .seconds(300),
             allowCredentials: [CredentialDescriptor] = []
         ) throws(Error) {

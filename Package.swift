@@ -76,6 +76,7 @@ let package = Package(
             name: "W3C WebAuthn Tests",
             dependencies: [
                 .target(name: "W3C WebAuthn"),
+                .product(name: "Byte", package: "byte"),
                 .product(name: "IETF RFC 8259", package: "ietf-rfc-8259"),
                 .product(name: "Random", package: "random"),
             ]

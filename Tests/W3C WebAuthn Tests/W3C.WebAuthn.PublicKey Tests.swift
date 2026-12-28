@@ -1,10 +1,11 @@
+import Byte
 import Testing
 import W3C_WebAuthn
 
 @Suite
 struct `W3C.WebAuthn.PublicKey Tests` {
-    static func bytes(_ curve: IETF.RFC.`9053`.Curve, x: [UInt8], y: IETF.RFC.`9053`.EC2.PublicKey.Y, algorithm: IETF.RFC.`9053`.Algorithm?) -> [UInt8] {
-        IETF.RFC.`8949`.encode(IETF.RFC.`9053`.EC2.PublicKey(curve: curve, x: x, y: y).value(algorithm: algorithm))
+    static func bytes(_ curve: IETF.RFC.`9053`.Curve, x: [UInt8], y: IETF.RFC.`9053`.EC2.PublicKey.Y, algorithm: IETF.RFC.`9053`.Algorithm?) -> [Byte] {
+        [Byte](bitPatterns: IETF.RFC.`8949`.encode(IETF.RFC.`9053`.EC2.PublicKey(curve: curve, x: x, y: y).value(algorithm: algorithm)))
     }
 
     @Test
@@ -26,7 +27,7 @@ struct `W3C.WebAuthn.PublicKey Tests` {
     @Test
     func `a key that is not an uncompressed point of P-256 is refused`() throws {
         let key = try Authenticator().key.publicKey
-        let wrong: [[UInt8]] = [
+        let wrong: [[Byte]] = [
             [],
             Self.bytes(.p256, x: Array(key.x.dropLast()), y: .coordinate(key.y), algorithm: .es256),
             Self.bytes(.p256, x: key.x, y: .sign(true), algorithm: .es256),

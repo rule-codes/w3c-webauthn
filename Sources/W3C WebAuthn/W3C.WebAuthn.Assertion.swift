@@ -1,3 +1,4 @@
+public import Byte
 public import W3C
 
 extension W3C.WebAuthn {
@@ -10,8 +11,8 @@ extension W3C.WebAuthn.Assertion {
     public static func verify(
         clientDataJSON: [UInt8],
         authenticatorData: [UInt8],
-        signature: [UInt8],
-        challenge: [UInt8],
+        signature: [Byte],
+        challenge: [Byte],
         relyingParty: W3C.WebAuthn.RelyingParty,
         credential: W3C.WebAuthn.Credential
     ) throws(W3C.WebAuthn.Error) -> W3C.WebAuthn.Credential {
@@ -23,7 +24,7 @@ extension W3C.WebAuthn.Assertion {
         guard data.flags.contains(.backupEligible) == credential.backupEligible else { throw .backupState }
 
         let publicKey = try W3C.WebAuthn.PublicKey(cose: credential.publicKey, algorithms: relyingParty.algorithms)
-        guard publicKey.isValidSignature(signature, for: authenticatorData + clientData.hash) else {
+        guard publicKey.isValidSignature(signature, for: [Byte](bitPatterns: authenticatorData) + clientData.hash) else {
             throw .signature
         }
 

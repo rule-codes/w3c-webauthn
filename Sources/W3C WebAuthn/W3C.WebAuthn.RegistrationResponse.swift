@@ -15,10 +15,10 @@ extension W3C.WebAuthn {
 
         public init(_ value: IETF.RFC.`8259`.Value) throws(W3C.WebAuthn.Error) {
             guard value["type"]?.string == "public-key",
-                let id = value["rawId"]?.string.flatMap(W3C.WebAuthn.Base64URL.decode),
+                let id = value["rawId"]?.string.flatMap(W3C.WebAuthn.Base64URL.patterns),
                 let response = value["response"],
-                let clientDataJSON = response["clientDataJSON"]?.string.flatMap(W3C.WebAuthn.Base64URL.decode),
-                let attestationObject = response["attestationObject"]?.string.flatMap(W3C.WebAuthn.Base64URL.decode)
+                let clientDataJSON = response["clientDataJSON"]?.string.flatMap(W3C.WebAuthn.Base64URL.patterns),
+                let attestationObject = response["attestationObject"]?.string.flatMap(W3C.WebAuthn.Base64URL.patterns)
             else { throw .response }
             self.id = id
             self.clientDataJSON = clientDataJSON

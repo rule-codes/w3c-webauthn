@@ -48,7 +48,7 @@ struct `Fuzz Tests` {
     @Test(arguments: Example.all)
     func `mutated examples are read or refused, never crash`(_ vector: Example.Vector) {
         var random = Random.Splitmix64(seed: 0xfacade)
-        let sources = [hex(vector.attestationObject), hex(vector.authenticatorData), hex(vector.registrationClientDataJSON)]
+        let sources: [[UInt8]] = [hex(vector.attestationObject), hex(vector.authenticatorData), hex(vector.registrationClientDataJSON)]
         for _ in 0..<Self.rounds / 4 {
             do { _ = try W3C.WebAuthn.AttestationObject(random.mutate(sources[0])) } catch {}
             do { _ = try W3C.WebAuthn.AuthenticatorData(random.mutate(sources[1])) } catch {}

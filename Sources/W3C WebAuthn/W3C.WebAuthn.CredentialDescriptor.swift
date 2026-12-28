@@ -1,3 +1,4 @@
+internal import Byte
 internal import IETF_RFC_8259
 public import W3C
 
@@ -21,7 +22,7 @@ extension W3C.WebAuthn.CredentialDescriptor {
     var json: IETF.RFC.`8259`.Value {
         var members: [(key: String, value: IETF.RFC.`8259`.Value)] = [
             ("type", .string("public-key")),
-            ("id", .string(W3C.WebAuthn.Base64URL.encode(id))),
+            ("id", .string(W3C.WebAuthn.Base64URL.encode([Byte](bitPatterns: id)))),
         ]
         if !transports.isEmpty {
             members.append(("transports", .array(IETF.RFC.`8259`.Array(transports.map(\.json)))))

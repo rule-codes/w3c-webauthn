@@ -1,3 +1,4 @@
+public import Byte
 import Product_Macro
 public import W3C
 
@@ -28,5 +29,5 @@ extension W3C.WebAuthn {
 
 extension W3C.WebAuthn.RelyingParty {
 
-    public var idHash: [UInt8] { W3C.WebAuthn.sha256(id.utf8.span.bytes) }
+    public var idHash: [Byte] { W3C.WebAuthn.sha256(id.utf8.span.bytes) }
 }

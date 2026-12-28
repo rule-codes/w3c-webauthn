@@ -1,3 +1,4 @@
+public import Byte
 public import W3C
 
 extension W3C.WebAuthn {
@@ -10,7 +11,7 @@ extension W3C.WebAuthn.Registration {
     public static func verify(
         clientDataJSON: [UInt8],
         attestationObject: [UInt8],
-        challenge: [UInt8],
+        challenge: [Byte],
         relyingParty: W3C.WebAuthn.RelyingParty
     ) throws(W3C.WebAuthn.Error) -> W3C.WebAuthn.Credential {
         let clientData = try W3C.WebAuthn.ClientData(json: clientDataJSON)
@@ -48,7 +49,7 @@ extension W3C.WebAuthn.Registration {
         format: String,
         statement: IETF.RFC.`8949`.Value,
         authenticatorData: [UInt8],
-        clientDataHash: [UInt8],
+        clientDataHash: [Byte],
         publicKey: W3C.WebAuthn.PublicKey
     ) throws(W3C.WebAuthn.Error) {
         switch format {
@@ -61,7 +62,7 @@ extension W3C.WebAuthn.Registration {
                 let alg = statement["alg"], IETF.RFC.`9053`.Algorithm(alg) == publicKey.algorithm,
                 let signature = statement["sig"]?.bytes
             else { throw .attestationStatement }
-            guard publicKey.isValidSignature(signature, for: authenticatorData + clientDataHash) else {
+            guard publicKey.isValidSignature([Byte](bitPatterns: signature), for: [Byte](bitPatterns: authenticatorData) + clientDataHash) else {
                 throw .attestationStatement
             }
 

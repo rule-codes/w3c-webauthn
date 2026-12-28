@@ -200,5 +200,59 @@
             guard let request = Self.request else { return }
             Self.record("W3C.WebAuthn.RequestOptions.json", expected: 6) { Benchmark.consume(request.json) }
         }
+
+        static let publicKey: W3C.WebAuthn.PublicKey? = {
+            do {
+                return try W3C.WebAuthn.PublicKey(cose: key)
+            } catch {
+                return nil
+            }
+        }()
+
+        static let coseKey: IETF.RFC.`9052`.Key? = {
+            do {
+                return try IETF.RFC.`9052`.Key(decoding: key)
+            } catch {
+                return nil
+            }
+        }()
+
+        static let parsedClientData: W3C.WebAuthn.ClientData? = {
+            do {
+                return try W3C.WebAuthn.ClientData(json: authenticationClientData)
+            } catch {
+                return nil
+            }
+        }()
+
+        @Test
+        func `W3C.WebAuthn.PublicKey.init(_:algorithms:) takes a decoded COSE key`() throws {
+            let coseKey = try #require(Self.coseKey)
+            Self.record("W3C.WebAuthn.PublicKey.init(_:algorithms:)", expected: 0) {
+                do { Benchmark.consume(try W3C.WebAuthn.PublicKey(coseKey)) } catch {}
+            }
+        }
+
+        @Test
+        func `W3C.WebAuthn.PublicKey.algorithm names the algorithm without an allocation`() throws {
+            let publicKey = try #require(Self.publicKey)
+            Self.record("W3C.WebAuthn.PublicKey.algorithm", expected: 0) { Benchmark.consume(publicKey.algorithm) }
+        }
+
+        @Test
+        func `W3C.WebAuthn.PublicKey.isValidSignature(_:for:) checks a signature`() throws {
+            let publicKey = try #require(Self.publicKey)
+            let message = Self.authenticatorData + (try #require(Self.parsedClientData)).hash
+            #expect(publicKey.isValidSignature(Self.signature, for: message))
+            Self.record("W3C.WebAuthn.PublicKey.isValidSignature(_:for:)", expected: 6) {
+                Benchmark.consume(publicKey.isValidSignature(Self.signature, for: message))
+            }
+        }
+
+        @Test
+        func `W3C.WebAuthn.ClientData.hash digests the JSON`() throws {
+            let clientData = try #require(Self.parsedClientData)
+            Self.record("W3C.WebAuthn.ClientData.hash", expected: 1) { Benchmark.consume(clientData.hash) }
+        }
     }
 #endif

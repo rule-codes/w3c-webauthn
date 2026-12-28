@@ -15,6 +15,7 @@ let package = Package(
         .library(name: "W3C WebAuthn", targets: ["W3C WebAuthn"])
     ],
     dependencies: [
+        .package(url: "https://github.com/rule-codes/random", branch: "main"),
         .package(url: "https://github.com/rule-codes/product", branch: "main", traits: ["Macro"]),
         .package(url: "https://github.com/rule-codes/w3c", branch: "main"),
         .package(
@@ -76,6 +77,7 @@ let package = Package(
             dependencies: [
                 .target(name: "W3C WebAuthn"),
                 .product(name: "IETF RFC 8259", package: "ietf-rfc-8259"),
+                .product(name: "Random", package: "random"),
             ]
         ),
     ],

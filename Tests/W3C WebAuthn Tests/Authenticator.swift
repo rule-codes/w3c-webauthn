@@ -40,7 +40,7 @@ extension Authenticator {
         var bytes = [UInt8](bitPatterns: Self.party.idHash) + [flags.rawValue] + count
         if let attested {
             bytes += [UInt8](repeating: 9, count: 16) + [UInt8(id.count >> 8), UInt8(id.count & 0xff)] + id
-            bytes += IETF.RFC.`8949`.encode(attested)
+            bytes += Self.written(attested)
         }
         return bytes + extensions
     }
@@ -57,8 +57,16 @@ extension Authenticator {
         return [0x02, UInt8(digits.count)] + digits
     }
 
+    static func written(_ value: IETF.RFC.`8949`.Value) -> [UInt8] {
+        do throws(IETF.RFC.`8949`.Error) {
+            return try IETF.RFC.`8949`.encode(value)
+        } catch {
+            preconditionFailure("an authenticator writes only what is read back: \(error)")
+        }
+    }
+
     static func object(_ format: String, _ statement: IETF.RFC.`8949`.Value, _ data: [UInt8]) -> [UInt8] {
-        IETF.RFC.`8949`.encode(
+        written(
             .map([
                 .init(key: .text("fmt"), value: .text(format)),
                 .init(key: .text("attStmt"), value: statement),

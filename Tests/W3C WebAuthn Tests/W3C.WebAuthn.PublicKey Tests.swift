@@ -5,7 +5,7 @@ import W3C_WebAuthn
 @Suite
 struct `W3C.WebAuthn.PublicKey Tests` {
     static func bytes(_ curve: IETF.RFC.`9053`.Curve, x: [UInt8], y: IETF.RFC.`9053`.EC2.PublicKey.Y, algorithm: IETF.RFC.`9053`.Algorithm?) -> [Byte] {
-        [Byte](bitPatterns: IETF.RFC.`8949`.encode(IETF.RFC.`9053`.EC2.PublicKey(curve: curve, x: x, y: y).value(algorithm: algorithm)))
+        [Byte](bitPatterns: Authenticator.written(IETF.RFC.`9053`.EC2.PublicKey(curve: curve, x: x, y: y).value(algorithm: algorithm)))
     }
 
     @Test

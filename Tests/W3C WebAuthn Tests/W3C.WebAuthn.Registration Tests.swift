@@ -14,7 +14,7 @@ struct `W3C.WebAuthn.Registration Tests` {
         )
         let credential = try authenticator.register(data: data)
         #expect(credential.id == [1, 2, 3, 4])
-        #expect(credential.publicKey == [Byte](bitPatterns: IETF.RFC.`8949`.encode(authenticator.publicKey)))
+        #expect(credential.publicKey == [Byte](bitPatterns: try IETF.RFC.`8949`.encode(authenticator.publicKey)))
         #expect(credential.signCount == 0x0102_0304)
         #expect(credential.aaguid == W3C.WebAuthn.AAGUID(bytes: [UInt8](repeating: 9, count: 16)))
         #expect(credential.backupEligible)

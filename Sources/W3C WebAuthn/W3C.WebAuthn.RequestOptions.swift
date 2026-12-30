@@ -37,7 +37,7 @@ extension W3C.WebAuthn.RequestOptions {
             ("challenge", .string(W3C.WebAuthn.Base64URL.encode(challenge))),
             ("timeout", .number(IETF.RFC.`8259`.Number(Int64(timeout)))),
             ("rpId", .string(relyingParty.id)),
-            ("allowCredentials", .array(IETF.RFC.`8259`.Array(allowCredentials.map(\.json)))),
+            ("allowCredentials", .array(IETF.RFC.`8259`.Array(allowCredentials.map { $0.json }))),
             ("userVerification", .string(relyingParty.userVerification.rawValue)),
         ]
         return IETF.RFC.`8259`.Encode.encode(.object(IETF.RFC.`8259`.Object(options)))

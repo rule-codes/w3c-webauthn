@@ -69,7 +69,7 @@ extension W3C.WebAuthn.CreationOptions {
             ("challenge", .string(W3C.WebAuthn.Base64URL.encode(challenge))),
             ("pubKeyCredParams", .array(IETF.RFC.`8259`.Array(parameters))),
             ("timeout", .number(IETF.RFC.`8259`.Number(Int64(timeout)))),
-            ("excludeCredentials", .array(IETF.RFC.`8259`.Array(excludeCredentials.map(\.json)))),
+            ("excludeCredentials", .array(IETF.RFC.`8259`.Array(excludeCredentials.map { $0.json }))),
             ("authenticatorSelection", .object(IETF.RFC.`8259`.Object(selection))),
             ("attestation", .string("none")),
         ]

@@ -54,6 +54,7 @@ let package = Package(
             url: "https://github.com/rule-codes/ascii",
             branch: "main"
         ),
+        .package(url: "https://github.com/rule-codes/standard-library-extensions", branch: "main"),
     ],
     targets: [
         .target(
@@ -79,6 +80,7 @@ let package = Package(
                 .product(name: "Byte", package: "byte"),
                 .product(name: "IETF RFC 8259", package: "ietf-rfc-8259"),
                 .product(name: "Random", package: "random"),
+                .product(name: "Standard Library Extensions Test Support", package: "standard-library-extensions"),
             ]
         ),
     ],

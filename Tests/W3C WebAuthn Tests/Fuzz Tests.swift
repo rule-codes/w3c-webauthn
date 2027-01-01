@@ -1,4 +1,5 @@
 import Random
+import Standard_Library_Extensions_Test_Support
 import Testing
 import W3C_WebAuthn
 
@@ -28,7 +29,7 @@ extension Random.Splitmix64 {
     }
 }
 
-@Suite(.timeLimit(.minutes(1)))
+@Suite(.hang)
 struct `Fuzz Tests` {
     static let rounds = 20_000
 

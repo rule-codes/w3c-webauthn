@@ -45,7 +45,7 @@ extension W3C.WebAuthn {
 
 extension W3C.WebAuthn.CreationOptions {
 
-    public var json: [UInt8] {
+    public var json: [Byte] {
         typealias Members = [(key: String, value: IETF.RFC.`8259`.Value)]
         let parameters: [IETF.RFC.`8259`.Value] = relyingParty.algorithms.map { algorithm in
             let alg = IETF.RFC.`8259`.Value.number(IETF.RFC.`8259`.Number(Int64(algorithm)))

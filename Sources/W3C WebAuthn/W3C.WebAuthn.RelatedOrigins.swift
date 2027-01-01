@@ -1,3 +1,4 @@
+public import Byte
 internal import IETF_RFC_8259
 public import W3C
 
@@ -23,7 +24,7 @@ extension W3C.WebAuthn.RelatedOrigins {
         self.init(origins: relyingParty.origins)
     }
 
-    public var json: [UInt8] {
+    public var json: [Byte] {
         let listed = origins.sorted().map { IETF.RFC.`8259`.Value.string($0) }
         return IETF.RFC.`8259`.Encode.encode(.object(IETF.RFC.`8259`.Object([("origins", .array(IETF.RFC.`8259`.Array(listed)))])))
     }

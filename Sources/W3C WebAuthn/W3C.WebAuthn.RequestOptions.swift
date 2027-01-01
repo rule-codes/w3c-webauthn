@@ -32,7 +32,7 @@ extension W3C.WebAuthn {
 
 extension W3C.WebAuthn.RequestOptions {
 
-    public var json: [UInt8] {
+    public var json: [Byte] {
         let options: [(key: String, value: IETF.RFC.`8259`.Value)] = [
             ("challenge", .string(W3C.WebAuthn.Base64URL.encode(challenge))),
             ("timeout", .number(IETF.RFC.`8259`.Number(Int64(timeout)))),

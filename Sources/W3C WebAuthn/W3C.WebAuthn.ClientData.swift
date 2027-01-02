@@ -21,7 +21,7 @@ extension W3C.WebAuthn {
         public init(json: [UInt8]) throws(W3C.WebAuthn.Error) {
             let value: IETF.RFC.`8259`.Value
             do {
-                value = try IETF.RFC.`8259`.Decode.parse(json.map(Byte.init(_:)))
+                value = try IETF.RFC.`8259`.Decode.parse([Byte](bitPatterns: json))
             } catch {
                 throw .clientData
             }
